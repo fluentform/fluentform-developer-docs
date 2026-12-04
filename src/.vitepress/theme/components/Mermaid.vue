@@ -1,5 +1,11 @@
 <template>
-  <div class="mermaid-diagram" v-html="svg" />
+  <div
+    class="mermaid-diagram"
+    :class="{ zoomed }"
+    :title="zoomed ? 'Click to close' : 'Click to zoom'"
+    @click="zoomed = !zoomed"
+    v-html="svg"
+  />
 </template>
 
 <script>
@@ -18,17 +24,30 @@ export default {
     return { isDark }
   },
   data() {
-    return { svg: '' }
+    return { svg: '', zoomed: false }
   },
   watch: {
     isDark() {
       this.draw()
     },
+    zoomed(isZoomed) {
+      document.body.style.overflow = isZoomed ? 'hidden' : ''
+    },
   },
   mounted() {
     this.draw()
+    window.addEventListener('keydown', this.closeOnEscape)
+  },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.closeOnEscape)
+    document.body.style.overflow = ''
   },
   methods: {
+    closeOnEscape(event) {
+      if ('Escape' === event.key) {
+        this.zoomed = false
+      }
+    },
     async draw() {
       const { default: mermaid } = await import('mermaid')
 
