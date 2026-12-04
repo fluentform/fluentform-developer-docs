@@ -5,7 +5,7 @@
 Fluent Forms use custom database tables with options tables to store all the data. Here are the list of database tables, and it's schema to
 understand overall database design and related data attributes of each model.
 ## Schema Design
-<img :src="$withBase('/assets/img/ff-schema-design.png')" alt="Fluent Forms Schema Design" />
+![Fluent Forms Schema Design](/assets/img/ff-schema-design.png)
 
 ## Database Tables
 

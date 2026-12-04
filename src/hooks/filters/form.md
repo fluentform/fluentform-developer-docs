@@ -234,33 +234,6 @@ This filter is located in FluentForm\App\Services\FormBuilder\FormBuilder -> bui
 
 </explain-block>
 
-<explain-block title="fluentform/disable_inputmode">
-
-You can disable text input field using the filter.
-
-**Parameters**
-
-- `$status` (boolean) Whether text input is disabled
-
-**Usage**
-
-```php
-add_filter('fluentform/disable_inputmode', function ($status) {
-   // Do your stuff here
-
-   return $status;
-}, 10, 1);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/disable_inputmode', $status);`
-
-This filter is located in FluentForm\App\Services\FormBuilder\Components\Text -> compile($data, $form)
-
-</explain-block>
-
 <explain-block title="fluentform/disabled_analytics">
 
 Using this filter you can toggle the form analytics.
@@ -478,35 +451,6 @@ This filter is located in `app/Services/Form/Fields.php` (line 101).
 
 </explain-block>
 
-<explain-block title="fluentform/form_admin_menu">
-
-You can modify admin menu items using this filter.
-
-**Parameters**
-
-- `$permission` (array) Admin Permission Set
-- `$form_id` (int) Form ID
-- `$form` (object) Form Object
-
-**Usage**
-
-```php
-add_filter('fluentform/form_admin_menu', function($formAdminMenus, $form_id, $form) {
-   // Do your stuff here
-
-   return $formAdminMenus;
-}, 10, 3);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/form_admin_menu', $formAdminMenus, $form_id, $form);`
-
-This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormInnerPages()
-
-</explain-block>
-
 <explain-block title="fluentform/form_class">
 
 You can use this filter to modify a form CSS classes.
@@ -666,33 +610,6 @@ add_filter('fluentform/form_settings_ajax', function ($settings, $formId) {
 `applyFilters('fluentform/form_settings_ajax', $settings, $formId);`
 
 This filter is located in FluentForm\App\Settings\FormSettings -> getGeneralSettingsAjax()
-
-</explain-block>
-
-<explain-block title="fluentform/form_settings_menu">
-
-You can modify form settings menu items using this filter.
-
-**Parameters**
-
-- `$permission` (array) Admin Permission Set
-
-**Usage**
-
-```php
-add_filter('fluentform/form_settings_menu', function ($settingsMenus, $form_id) {
-   // Do your stuff here
-
-   return $settingsMenus;
-}, 10, 2);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/form_settings_menu', $settingsMenus, $form_id);`
-
-This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderSettings($form_id)
 
 </explain-block>
 
@@ -989,35 +906,6 @@ add_filter('fluentform/image_type_options', function ($fluentformImageTypeOption
 `$fluentformImageTypeOptions = apply_filters('fluentform/image_type_options', $fluentformImageTypeOptions);`
 
 This filter is located in `app/Services/FormBuilder/ValidationRuleSettings.php` (line 81).
-
-</explain-block>
-
-<explain-block title="fluentform/inner_route_has_permission">
-
-You can check admin menu route has proper permission using this filter.
-
-**Parameters**
-
-- `$hasPermission` (boolean) Whether the current route has permission
-- `$route` (string) Route Name
-- `$formId` (int) Form ID
-
-**Usage**
-
-```php
-add_filter('fluentform/inner_route_has_permission', function($hasPermission, $route, $formId) {
-   // Do your stuff here
-
-   return $hasPermission;
-}, 10, 3);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/form_inner_route_permission_set', Acl::hasPermission($toVerifyPermission), $route, $formId);`
-
-This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormAdminRoute()
 
 </explain-block>
 
@@ -1424,33 +1312,6 @@ This filter is located in `app/Hooks/Ajax.php` (line 257).
 
 </explain-block>
 
-<explain-block title="'fluentform/settings_module_' . $module">
-
-This filter returns form extra settings component.
-
-**Parameters**
-
-- `$component` (array) Components
-- `$formId` (int) Form ID
-
-**Usage**
-
-```php
-add_filter('fluentform/settings_module_' . $module, function ($component, $formId) {
-   // Do your stuff here
-
-   return $result;
-}, 10, 2);
-
-```
-**Reference**
-
-`apply_filters('fluentform/settings_module_' . $module, $component, $formId);`
-
-This filter is located in FluentForm\App\Modules\Form\Settings\ExtraSettings -> getExtraSettingsComponent()
-
-</explain-block>
-
 <explain-block title="fluentform/show_preview_promo">
 
 You can use this filter to toggle preview promo.
@@ -1512,35 +1373,6 @@ $returnData = [
 `apply_filters('fluentform/submission_confirmation', $returnData, $form, $confirmation, $insertId, $formData);`
 
 This filter is located in FluentForm\app\Services\Form\SubmissionHandlerService -> getReturnData($insertId, $form, $formData)
-
-</explain-block>
-
-<explain-block title="fluentform/submission_message_parse">
-
-This filter parses the shortcode of the confirmation / email body message.
-
-**Parameters**
-
-- `$confirmation` (array) Confirmation Details
-- `$insertId` (string) Submission ID
-- `$formData` (array) Form Data
-- `$form` (object) Form Object
-
-**Usage**
-
-```php
-add_filter('fluentform/submission_message_parse', function($confirmation, $insertId, $formData, $form) {
-   // Do your stuff here
-
-   return $confirmation;
-}, 10, 4);
-
-```
-**Reference**
-
-`apply_filters('fluentform/submission_message_parse', $confirmation['messageToShow'], $insertId, $formData, $form);`
-
-This filter is located in FluentForm\App\Services\Form\SubmissionHandlerServices -> getReturnData($insertId, $form, $formData)
 
 </explain-block>
 

@@ -16,7 +16,6 @@ Fluent Forms comes in different versions:
 
 Beyond Free and Pro, the Fluent Forms ecosystem ships several independent add-on plugins:
 
-- **fluent-conversational-js** — Vue 3 conversational form renderer (mounted by the free plugin's `FluentConversational` service)
 - **fluentform-signature** — digital signature pad field
 - **fluentforms-pdf** — PDF generator (v1, mPDF, General/Invoice/Report templates)
 - **fluent-pdf** — PDF generator v2 rewrite (Vue 3 + Element Plus + Vite, multi-product)
@@ -66,7 +65,7 @@ The plugin enforces PHP 7.4 syntax only — no PHP 8.0+ features (`match`, nulls
 | Admin SPA | Vue 2 Options API + Element UI 2.15 + Vuex | `resources/assets/admin/` |
 | Public forms | Vanilla JS + jQuery (server-rendered HTML) | `resources/assets/public/` |
 | Gutenberg block | React 18 / JSX | `guten_block/src/` |
-| Conversational | Vue 3 + Element Plus (separate `fluent-conversational-js` repo) | `../fluent-conversational-js/src/` |
+| Conversational | Vue 3 + Element Plus | Ships compiled with the plugin |
 
 ## REST API base
 
@@ -89,6 +88,7 @@ Fluent Forms ships its own capability system (NOT standard WP `edit_posts`):
 Check with `FluentForm\App\Modules\Acl::hasPermission($cap)` or `Acl::verifyRequest()`.
 
 ## Hook prefix convention
-<p class="warning">
+
+::: warning
 All hooks fire with the `fluentform/` slash prefix (e.g. `do_action('fluentform/submission_inserted', ...)`). Older `fluentform_` underscore-prefixed hooks still fire via `do_action_deprecated()` for back-compat but will be removed in 7.0. See the [6.2.0 upgrade guide](/upgrade-guide/6.2.0/) for migration details.
-</p>
+:::

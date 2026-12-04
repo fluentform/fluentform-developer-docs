@@ -1,6 +1,6 @@
 # Payment Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="39 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="49 Hooks" />
 
 These hooks fire during payment processing — rendering, status changes, refunds, subscriptions, and webhooks.
 
@@ -393,61 +393,6 @@ This action is located in `fluentformpro/src/Payments/PaymentMethods/PayPal/API/
 
 </explain-block>
 
-<explain-block title="fluentform/ipn_razorpay_action_refunded">
-
-**Description**
-
-This action runs when  Razorpay ipn verification response with refund.
-
-**Parameters**
-- `$amount` (int) Refund Amount
-- `$submission` (object) Submission Object
-- `$vendorData` - (array) Transaction vendor data
-- `$data` (array) Encoded vendor data
-
-**Usage:**
-```php 
-add_action('fluentform/ipn_razorpay_action_refunded', function($amount, $submission, $vendorData, $data) {
-   // Do your stuff here
-}, 10, 4);
-```
-
-**Reference**
-
-`do_action('fluentform/ipn_razorpay_action_refunded', $refundAmount, $submission, $vendorTransaction, $data);`
-
-This action is located in `fluentformpro/src/Payments/PaymentMethods/RazorPay/API.php`
-
-</explain-block>
-
-<explain-block title="fluentform/ipn_razorpay_action_{$status}">
-
-**Description**
-
-This action runs when  Razorpay ipn verification response.
-
-**Parameters**
-- `$submission` (object) Submission Object
-- `$vendorData` - (array) Transaction vendor data
-- `$data` (array) Encoded vendor data
-
-**Usage:**
-```php 
-add_action('fluentform/ipn_razorpay_action_{$status}', function($submission, $vendorData, $data) {
-   // Do your stuff here
-}, 10, 3);
-```
-
-**Note:** `{$status}` is valid Razorpay payment status.
-
-**Reference**
-
-`do_action('fluentform/ipn_razorpay_action_' . $status, $submission, $vendorTransaction, $data);`
-
-This action is located in `fluentformpro/src/Payments/PaymentMethods/RazorPay/API.php`
-
-</explain-block>
-
 <explain-block title="fluentform/payment_">
 
 <Badge type="tip" vertical="top" text="Pro" />
@@ -652,33 +597,6 @@ add_action('fluentform/payment_refund_updated_', function ($value) {
 `do_action('fluentform/payment_refund_updated_' . $method, $existingRefund, $existingRefund->form_id);`
 
 This action is located in `src/Payments/PaymentMethods/BaseProcessor.php` (line 730).
-
-</explain-block>
-
-<explain-block title="fluentform/payment_refunded">
-
-**Description**
-
-This action runs after a successful refund on every payment method. You can hook into this and get the refund data.
-
-**Parameters**
-- `$refund` (array)  Refund Data
-- `$form_id` (int) Form ID
-
-**Usage:**
-```php 
-add_action('fluentform/payment_refunded', function($refund, $form_id) {
-   // Do your stuff here
-}, 10, 2);
-```
-
-**Note:** `{$paymentMethod}` is dynamic method name. Replace `{$paymentMethod}` with Fluent Forms payment methods name.
-
-**Reference**
-
-`do_action('fluentform/payment_refunded', $refund, $refund->form_id);`
-
-This action is located in `fluentformpro/src/Payments/PaymentMethods/BaseProcessor.php`
 
 </explain-block>
 
