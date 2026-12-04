@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { withVersions } from './versions.mts'
+import { RELEASE_7, withVersions } from './versions.mts'
 
 export interface ExportedPage {
   /** Source file, relative to the docs root. */
@@ -43,7 +43,9 @@ function frontmatter(src: string): Record<string, string> {
 export function cleanMarkdown(src: string): string {
   return withVersions(src)
     .replace(/^---\n[\s\S]*?\n---\n/, '')
-    .replace(/<explain-block\s+title="([^"]+)"[^>]*>/g, (_, title) => `### \`${title}\``)
+    .replace(/<explain-block\s+title="([^"]+)"([^>]*)>/g, (_, title, attrs) =>
+      /\bclassic\b/.test(attrs) ? `### \`${title}\` (before ${RELEASE_7})` : `### \`${title}\``
+    )
     .replace(/<\/explain-block>/g, '')
     .replace(/<Badge\b[^>]*\btext="([^"]+)"[^>]*\/>/g, '`$1`')
     .replace(/\n{3,}/g, '\n\n')
@@ -77,6 +79,7 @@ export function exportedPages(srcDir: string, files: string[], rewrites: Record<
 const SECTIONS: Array<[string, string]> = [
   ['getting-started', 'Getting Started'],
   ['hooks', 'Hooks'],
+  ['admin-ui', 'Admin UI (Vue 3)'],
   ['api', 'APIs'],
   ['database', 'Database'],
   ['submission-lifecycle', 'Architecture'],

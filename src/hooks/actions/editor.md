@@ -4,7 +4,11 @@
 
 These hooks fire during the form editor — initialization, asset loading, and element rendering.
 
-<explain-block title="fluentform/after_all_entries_render">
+<explain-block title="fluentform/after_all_entries_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -71,7 +75,11 @@ This action is located in `fluentform/app/Views/admin/no_permission.php`
 
 </explain-block>
 
-<explain-block title="fluentform/before_all_entries_render">
+<explain-block title="fluentform/before_all_entries_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
