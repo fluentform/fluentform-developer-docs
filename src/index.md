@@ -7,13 +7,13 @@ hero:
   name: Fluent Forms
   text: Developer Docs
   tagline: Extend Fluent Forms with new integrations, fields, payment methods and admin screens. Detailed documentation, handy code snippets and full code examples.
-  image:
-    src: /assets/img/fluentform-icon1.png
-    alt: Fluent Forms
   actions:
     - theme: brand
       text: Get Started →
       link: /getting-started/
+    - theme: alt
+      text: View User Docs
+      link: https://docs.fluentforms.com/
     - theme: alt
       text: Hook Reference
       link: /hooks/actions/
