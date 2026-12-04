@@ -1,65 +1,73 @@
 ---
+layout: home
 title: Developer Docs
-tagline: Resources and tutorials for Fluent Forms developer
-sidebar: false
-prev: false
-next: false
-editLink: false
-pageClass: docs-home
+titleTemplate: Fluent Forms Developers
+
+hero:
+  name: Fluent Forms
+  text: Developer Docs
+  tagline: Extend Fluent Forms with new integrations, fields, payment methods and admin screens. Detailed documentation, handy code snippets and full code examples.
+  image:
+    src: /assets/img/fluentform-icon1.png
+    alt: Fluent Forms
+  actions:
+    - theme: brand
+      text: Get Started →
+      link: /getting-started/
+    - theme: alt
+      text: Hook Reference
+      link: /hooks/actions/
+
+features:
+  - title: Architecture
+    details: Fluent Forms data structure, framework basics, and how the internal components work together.
+    link: /submission-lifecycle/
+    linkText: Submission lifecycle
+  - title: Hooks and Functions
+    details: Action and filter hooks, global functions, helper classes and WP-CLI commands for working with Fluent Forms data.
+    link: /hooks/filters/
+    linkText: Filter hooks
+  - title: PHP and REST APIs
+    details: Build custom fields, integrations, payment methods and PDF templates, and work with the REST API.
+    link: /api/endpoints/
+    linkText: REST endpoints
 ---
 
-<section id="home-hero">
-  <h1>Fluent Forms Developers Docs</h1>
-  <p>Learn how to extend Fluent Forms core to create new integrations or add custom functionalities to the plugin. Here you will find detailed documentation, handy code snippets and full code examples.</p>
-   <p class="action"><a href="/getting-started/" class="nav-link action-button">
-      Get Started →
-    </a></p>
-</section>
+<div class="home-links">
 
-<section id="home-get-started" class="home-content">
-  <div>
-    <h2>Architecture</h2>
-    <p>Learn about Fluent Forms Data Structure, Framework Basics and how internal Components work together.</p>
-  </div>
-  <div>
-    <ul>
-      <li><a href="./submission-lifecycle/">Submission Lifecycle</a></li>
-      <li><a href="./database/">Database Schema</a></li>
-      <li><a href="./database/models/">Database Model Basics</a></li>
-    </ul>
-  </div>
-</section>
+<div>
 
-<section id="home-internals" class="home-content">
-  <div>
-    <h2>Developer Hooks / Functions</h2>
-    <p>Fluent Forms offers numerous easy-to-use hooks, functions and PHP API to interact with it's data and underlying API. Learn more about them in the detailed sections</p>
-  </div>
-  <div>
-    <ul>
-      <li><a href="./hooks/actions/">Action Hooks</a></li>
-      <li><a href="./hooks/filters/">Filter Hooks</a></li>
-      <li><a href="./global-functions/">Global Functions</a></li>
-      <li><a href="./helpers/">Helper Classes</a></li>
-      <li><a href="./cli/">CLI</a></li>
-    </ul>
-  </div>
-</section>
+### Architecture
 
-<section id="home-components" class="home-content">
-  <div>
-    <h2>Fluent Forms APIs</h2>
-    <p>Fluent Forms APIs are designed in a way that allows for easy extending, allowing you to build custom handler in just a few
-    hours(Not in days), and giving you full control of your data.</p>
+- [Submission Lifecycle](/submission-lifecycle/)
+- [Database Schema](/database/)
+- [Database Model Basics](/database/models/)
+
 </div>
-  <div>
-    <ul>
-      <li><a href="api/classes/base-field-manager">Extend Form Fields</a></li>
-      <li><a href="api/extending-rest-api/">Extend REST API</a></li>
-      <li><a href="api/classes/integration-manager-controller">Extend Integrations</a></li>
-      <li><a href="api/classes/base-processor">Extend Payment Process</a></li>
-      <li><a href="api/classes/base-payment-method">Extend Payment Method</a></li>
-      <li><a href="api/classes/pdf-template-manager">Extend PDF Templates</a></li>
-    </ul>
-  </div>
-</section>
+
+<div>
+
+### Hooks and Functions
+
+- [Action Hooks](/hooks/actions/)
+- [Filter Hooks](/hooks/filters/)
+- [Global Functions](/global-functions/)
+- [Helper Classes](/helpers/)
+- [CLI](/cli/)
+
+</div>
+
+<div>
+
+### APIs
+
+- [Extend Form Fields](/api/classes/base-field-manager/)
+- [Extend REST API](/api/extending-rest-api/)
+- [Extend Integrations](/api/classes/integration-manager-controller/)
+- [Extend Payment Process](/api/classes/base-processor/)
+- [Extend Payment Method](/api/classes/base-payment-method/)
+- [Extend PDF Templates](/api/classes/pdf-template-manager/)
+
+</div>
+
+</div>

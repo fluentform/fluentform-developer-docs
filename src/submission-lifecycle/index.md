@@ -14,7 +14,7 @@ The following steps completed one by one
 4. [Insert the data & initiate integrations and notifications](./#step-4-insert-the-data)
 5. [Send response to browser as JSON response](./#step-5-send-response)
 
-<img :src="$withBase('/assets/img/ff-submission-life-cycle.png')" alt="Fluent Forms Submission Lifecycle Design" />
+![Fluent Forms Submission Lifecycle Design](/assets/img/ff-submission-life-cycle.png)
 
 ## Step 1: Preparing the Data 
 

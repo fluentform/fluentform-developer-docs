@@ -254,7 +254,7 @@ The filed `tips` will show the additional help text on hover, this method is alm
 
 Here is a screenshot of the above code :
 
-<img :src="$withBase('/assets/img/modules/custom-pdf-template.png')" alt="Fluent Custom PDF Templates" />
+![Fluent Custom PDF Templates](/assets/img/modules/custom-pdf-template.png)
 
 ### `outputPDF($submissionId, $settings, $fileName = '', $forceClear = false)`
 
