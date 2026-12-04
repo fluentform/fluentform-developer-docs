@@ -11,11 +11,13 @@
     "dev": "vitepress dev src",
     "build": "vitepress build src",
     "preview": "vitepress preview src",
+    "openapi": "node scripts/generate-openapi.mjs",
     "hooks:coverage": "node scripts/hook-coverage.mjs"
   },
   "devDependencies": {
     "mermaid": "^10.9.8",
-    "vitepress": "^1.6.4"
+    "vitepress": "^1.6.4",
+    "vitepress-openapi": "^0.1.20"
   },
   "type": "module"
 }

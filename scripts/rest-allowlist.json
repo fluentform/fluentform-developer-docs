@@ -1,0 +1,13 @@
+[
+  { "method": "get", "path": "/forms", "tag": "Forms", "summary": "List forms", "docs": "/api/endpoints/forms/" },
+  { "method": "get", "path": "/forms/{form_id}", "tag": "Forms", "summary": "Get a form", "docs": "/api/endpoints/forms/" },
+  { "method": "get", "path": "/submissions", "tag": "Entries", "summary": "List entries", "docs": "/api/endpoints/submissions/" },
+  { "method": "get", "path": "/submissions/{entry_id}", "tag": "Entries", "summary": "Get an entry", "docs": "/api/endpoints/submissions/" },
+  { "method": "post", "path": "/submissions/{entry_id}/status", "tag": "Entries", "summary": "Change an entry's status", "docs": "/api/endpoints/submissions/" },
+  { "method": "get", "path": "/submissions/{entry_id}/notes", "tag": "Entries", "summary": "List an entry's notes", "docs": "/api/endpoints/submissions/" },
+  { "method": "post", "path": "/submissions/{entry_id}/notes", "tag": "Entries", "summary": "Add a note", "docs": "/api/endpoints/submissions/" },
+  { "method": "put", "path": "/submissions/{entry_id}/notes/{note_id}", "tag": "Entries", "summary": "Edit a note", "docs": "/api/endpoints/submissions/" },
+  { "method": "delete", "path": "/submissions/{entry_id}/notes/{note_id}", "tag": "Entries", "summary": "Delete a note", "docs": "/api/endpoints/submissions/" },
+  { "method": "post", "path": "/form-submit", "tag": "Form Submission", "summary": "Submit a form", "docs": "/api/endpoints/form-submit/" },
+  { "method": "get", "path": "/report/forms/{form_id}", "tag": "Reports", "summary": "Get a form's report", "docs": "/api/endpoints/report/" }
+]
