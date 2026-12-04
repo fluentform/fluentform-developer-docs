@@ -73,7 +73,7 @@ The plugin enforces PHP 7.4 syntax only — no PHP 8.0+ features (`match`, nulls
 
 Auth: `X-WP-Nonce` header (admin REST nonce). PUT/PATCH/DELETE sent as POST with `X-HTTP-Method-Override` header.
 
-See the [Endpoint Reference](/api/endpoints/) for every route.
+See the [REST endpoints](/api/endpoints/) for the supported routes, and [Authentication](/api/authentication/) for how to sign requests.
 
 ## Custom Capabilities
 

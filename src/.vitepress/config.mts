@@ -223,6 +223,8 @@ export default defineConfig({
         text: 'API',
         items: [
           { text: 'Extending REST API', link: '/api/extending-rest-api/' },
+          { text: 'REST Authentication', link: '/api/authentication/' },
+          { text: 'REST Reference', link: '/api/reference/' },
           { text: 'REST Endpoints', link: '/api/endpoints/' },
           { text: 'BaseFieldManager Class', link: '/api/classes/base-field-manager/' },
           { text: 'IntegrationManagerController', link: '/api/classes/integration-manager-controller/' },

@@ -1,203 +1,79 @@
-# Report — REST Endpoints
+# Reports
 
-<Badge type="tip" vertical="top" text="REST API" /> <Badge type="warning" vertical="top" text="15 Endpoints" />
+Use this endpoint to read the answer breakdown of a form's choice fields and its entry, browser and device counts.
 
-All endpoints under `/wp-json/fluentform/v1/report/...`. Auto-extracted from `app/Http/Routes/api.php`.
+### `GET` `/report/forms/{form_id}`
 
-Auth: `X-WP-Nonce` header. PUT/PATCH/DELETE sent as POST with `X-HTTP-Method-Override` header.
+Get the report of one form.
 
-### `GET` `/wp-json/fluentform/v1/report/api-logs`
+**Permission:** `fluentform_entries_viewer`
 
-- **Controller:** `ReportController@getApiLogs`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 160
+The check runs against `form_id`.
 
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/api-logs' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
+**Parameters**
 
-### `GET` `/wp-json/fluentform/v1/report/completion-rate`
+Path
 
-- **Controller:** `ReportController@getCompletionRate`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 156
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `form_id` | integer | | The form ID. |
 
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/completion-rate' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
+Query
 
-### `GET` `/wp-json/fluentform/v1/report/country-heatmap`
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `statuses` | array | `read`, `unread`, `unapproved`, `approved`, `declined`, `unconfirmed`, `confirmed` | Count only entries with these statuses. Spam and trashed entries are left out by default. Send as `statuses[]=read&statuses[]=unread`. |
 
-- **Controller:** `ReportController@getCountryHeatmap`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 159
+**Example request**
 
 ```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/country-heatmap' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
+curl 'https://your-site.com/wp-json/fluentform/v1/report/forms/12?statuses[]=read&statuses[]=unread' \
+  -u 'admin:xxxx xxxx xxxx xxxx xxxx xxxx'
 ```
 
-### `GET` `/wp-json/fluentform/v1/report/form-stats`
+**Example response**
 
-- **Controller:** `ReportController@getFormStats`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 157
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/form-stats' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
+```json
+{
+  "report_items": {
+    "input_radio": {
+      "reports": [
+        {
+          "value": "Email",
+          "count": "48",
+          "sub_field": ""
+        }
+      ],
+      "total_entry": 79,
+      "label": "Preferred contact",
+      "element": "input_radio",
+      "options": {
+        "Email": "Email",
+        "Phone": "Phone"
+      }
+    }
+  },
+  "total_entries": 132,
+  "browsers": {
+    "Chrome": "120"
+  },
+  "devices": {
+    "Apple": "95"
+  }
+}
 ```
 
-### `GET` `/wp-json/fluentform/v1/report/forms/{form_id}`
+- `report_items` has one key per reportable field, keyed by field name. Reportable fields are dropdowns, radios, checkboxes, ratings, net promoter score, country lists and checkable grids. The `fluentform/reportable_inputs` filter changes this list.
+- `report_items` is an empty object `{}` when the form has no reportable fields.
+- `reports[].count` and the values in `browsers` and `devices` are strings. `total_entry` and `total_entries` are integers.
+- `total_entry` is the number of entries that answered that field. `total_entries` is the number of entries in the selected statuses.
+- For checkable grids, each `value` reads `<row> : <column>` and `sub_field` holds the row.
+- A field's item can carry extra keys when a plugin hooks `fluentform/reports/format_field_{element}`. Fluent Forms Pro does this for its ranking field.
 
-- **Controller:** `ReportController@form`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 170
+**Errors**
 
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/forms/{form_id}' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
+- `422` with `{"message": "The form couldn't be found."}` when no form has this ID.
 
-### `GET` `/wp-json/fluentform/v1/report/heatmap-data`
+**Side effects**
 
-- **Controller:** `ReportController@getHeatmapData`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 158
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/heatmap-data' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/net-revenue`
-
-- **Controller:** `ReportController@netRevenue`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 167
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/net-revenue' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/overview-chart`
-
-- **Controller:** `ReportController@getOverviewChart`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 154
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/overview-chart' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/payment-types`
-
-- **Controller:** `ReportController@getPaymentTypes`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 163
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/payment-types' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/revenue-chart`
-
-- **Controller:** `ReportController@getRevenueChart`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 155
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/revenue-chart' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/select-forms`
-
-- **Controller:** `ReportController@getFormsDropdown`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 166
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/select-forms' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `POST` `/wp-json/fluentform/v1/report/submissions`
-
-- **Controller:** `ReportController@submissions`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 169
-
-```bash
-curl -X POST \
-  'https://your-site.com/wp-json/fluentform/v1/report/submissions' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/submissions-analysis`
-
-- **Controller:** `ReportController@submissionsAnalysis`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 168
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/submissions-analysis' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/subscriptions`
-
-- **Controller:** `ReportController@getSubscriptions`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 162
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/subscriptions' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
-### `GET` `/wp-json/fluentform/v1/report/top-performing-forms`
-
-- **Controller:** `ReportController@getTopPerformingForms`
-- **Policy:** `ReportPolicy`
-- **Source:** `app/Http/Routes/api.php` line 161
-
-```bash
-curl -X GET \
-  'https://your-site.com/wp-json/fluentform/v1/report/top-performing-forms' \
-  -H 'X-WP-Nonce: <nonce>' \
-  -H 'Content-Type: application/json'
-```
-
+- The first time a form's report is requested, Fluent Forms starts a background job that builds the form's report data from its entries.
