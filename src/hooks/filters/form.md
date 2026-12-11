@@ -1,6 +1,6 @@
 # Form Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="49 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="51 Filters" />
 
 These filters let you modify form rendering, validation, fields, and form-level settings.
 
@@ -261,6 +261,34 @@ This filter is located in FluentForm\App\Modules\Component\Component -> renderFo
 
 </explain-block>
 
+<explain-block title="fluentform/draft_save_limit_per_minute">
+
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+How many draft saves (Save & Resume) one IP address may make per minute. Further saves that minute get a 429 error. The limit applies only while `fluentform/prevent_malicious_attacks` is on.
+
+**Parameters**
+
+- `$limit` (int) Default `30`
+
+**Usage**
+
+```php
+add_filter('fluentform/draft_save_limit_per_minute', function ($limit) {
+    return 60;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/draft_save_limit_per_minute', 30);`
+
+This filter is located in `FluentFormPro\classes\DraftSubmissionsManager`.
+
+</explain-block>
+
 <explain-block title="fluentform/editor_components">
 
 You can modify or add more Form Component using this filter.
@@ -426,6 +454,34 @@ add_filter('fluentform/fields_requiring_advanced_script', function ($advancedFie
 `$advancedFields = apply_filters('fluentform/fields_requiring_advanced_script', $advancedFields);`
 
 This filter is located in `app/Modules/Component/Component.php` (line 1293).
+
+</explain-block>
+
+<explain-block title="fluentform/file_upload_limit_per_minute">
+
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+How many file uploads one IP address may make per minute. Further uploads that minute get a 429 error. The limit applies only while `fluentform/prevent_malicious_attacks` is on.
+
+**Parameters**
+
+- `$limit` (int) Default `60`
+
+**Usage**
+
+```php
+add_filter('fluentform/file_upload_limit_per_minute', function ($limit) {
+    return 120;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/file_upload_limit_per_minute', 60);`
+
+This filter is located in `FluentFormPro\Uploader`.
 
 </explain-block>
 

@@ -1,6 +1,6 @@
 # Post Creation Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="17 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="19 Filters" />
 
 <explain-block title="fluentform/create_post_before_form_actions_processing">
 
@@ -143,6 +143,67 @@ add_filter('fluentform/post_acf_accepted_general_fields', function ($generalFiel
 `return apply_filters('fluentform/post_acf_accepted_general_fields', $generalFields);`
 
 This filter is located in `src/Components/Post/AcfHelper.php` (line 196).
+
+</explain-block>
+
+<explain-block title="fluentform/post_feed_escape_submitted_shortcodes">
+
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Whether submitted values put into a post by a post feed have their shortcode brackets escaped. WordPress runs shortcodes in post content on every view, so by default a visitor can't run a shortcode by typing it into the form. A submitter who can already edit the post being updated keeps their shortcodes.
+
+**Parameters**
+
+- `$escape` (bool) Default `true`
+- `$feedValue` (mixed) The post feed settings
+- `$form` (object) The form
+
+**Usage**
+
+```php
+add_filter('fluentform/post_feed_escape_submitted_shortcodes', function ($escape, $feedValue, $form) {
+    // Only members can submit this form, and they may use shortcodes.
+    return 7 === (int) $form->id ? false : $escape;
+}, 10, 3);
+```
+
+**Reference**
+
+`apply_filters('fluentform/post_feed_escape_submitted_shortcodes', true, $feedValue, $form);`
+
+This filter is located in `FluentFormPro\Components\Post\PostFormHandler::parseFeedValues()`.
+
+</explain-block>
+
+<explain-block title="fluentform/post_feed_mappable_fields">
+
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The core post fields a post feed may set from its field mapping. Mappings to any other field, such as `post_author`, are ignored.
+
+**Parameters**
+
+- `$fields` (string[]) Default `['post_title', 'post_content', 'post_excerpt', 'featured_image']`
+
+**Usage**
+
+```php
+add_filter('fluentform/post_feed_mappable_fields', function ($fields) {
+    $fields[] = 'post_name';
+
+    return $fields;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/post_feed_mappable_fields', $default);`
+
+This filter is located in `FluentFormPro\Components\Post\PostFormHandler::mapPostFields()`.
 
 </explain-block>
 

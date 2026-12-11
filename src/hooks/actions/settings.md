@@ -1,8 +1,36 @@
 # Settings Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="24 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="28 Hooks" />
 
 These hooks fire during admin settings, navigation menus, and configuration screens.
+
+<explain-block title="fluentform/admin_app_enqueue_scripts">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Fires on every screen of the admin app, before the admin's own script is enqueued. Enqueue your add-on's module here. See [Load your module](/admin-ui/#_1-load-your-module).
+
+**Parameters**
+
+None.
+
+**Usage**
+
+```php
+add_action('fluentform/admin_app_enqueue_scripts', function () {
+    wp_enqueue_script('acme-admin', plugins_url('assets/admin.js', ACME_PLUGIN_FILE), ['wp-api-fetch'], ACME_VERSION, true);
+});
+```
+
+**Reference**
+
+`do_action('fluentform/admin_app_enqueue_scripts');`
+
+This action is located in `FluentForm\App\Modules\Registerer\Menu`.
+
+</explain-block>
 
 <explain-block title="fluentform/admin_nav_menu_{$item_key}">
 
@@ -53,6 +81,38 @@ add_action('fluentform/after_form_settings_app', function($form_id) {
 `do_action('fluentform/after_form_settings_app', $form_id);`
 
 This action is located in `fluentform/app/Views/admin/form/settings.php`
+
+</explain-block>
+
+<explain-block title="fluentform/after_form_settings_render">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+::: warning Page load only
+The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/admin-ui/settings-screens/) to add content inside it.
+:::
+
+**Description**
+
+Fires after a form's settings page.
+
+**Parameters**
+
+- `$formId` (int) The form ID
+
+**Usage**
+
+```php
+add_action('fluentform/after_form_settings_render', function ($formId) {
+    // Do your stuff here
+}, 10, 1);
+```
+
+**Reference**
+
+`do_action('fluentform/after_form_settings_render', $form_id);`
+
+This action is located in `app/Views/admin/modern_form_settings.php`.
 
 </explain-block>
 
@@ -268,6 +328,38 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 
 </explain-block>
 
+<explain-block title="fluentform/before_form_settings_render">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+::: warning Page load only
+The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/admin-ui/settings-screens/) to add content inside it.
+:::
+
+**Description**
+
+Fires before a form's settings page.
+
+**Parameters**
+
+- `$formId` (int) The form ID
+
+**Usage**
+
+```php
+add_action('fluentform/before_form_settings_render', function ($formId) {
+    // Do your stuff here
+}, 10, 1);
+```
+
+**Reference**
+
+`do_action('fluentform/before_form_settings_render', $form_id);`
+
+This action is located in `app/Views/admin/modern_form_settings.php`.
+
+</explain-block>
+
 <explain-block title="fluentform/before_global_settings_option_render" classic>
 
 ::: warning Not supported from %RELEASE_7%
@@ -343,6 +435,40 @@ add_action('fluentform/before_partial_entry_admin_email', function ($emailFormat
 `do_action('fluentform/before_partial_entry_admin_email', $emailFormat, $entry, $form);`
 
 This action is located in `src/classes/DraftSubmissionsManager.php` (line 108).
+
+</explain-block>
+
+<explain-block title="fluentform/before_remove_form_meta">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Fires before a form settings row is deleted through the form settings REST route. To refuse the deletion, throw a `FluentForm\Framework\Validator\ValidationException`.
+
+**Parameters**
+
+- `$metaKey` (string) The settings key
+- `$formId` (int) The form ID
+- `$meta` (object) The row about to be deleted
+
+**Usage**
+
+```php
+add_action('fluentform/before_remove_form_meta', function ($metaKey, $formId, $meta) {
+    if ('acme_feeds' === $metaKey && !current_user_can('manage_options')) {
+        throw new \FluentForm\Framework\Validator\ValidationException('', 422, null, [
+            'errors' => ['acme_feeds' => [__('You can\'t delete Acme feeds.', 'acme')]],
+        ]);
+    }
+}, 10, 3);
+```
+
+**Reference**
+
+`do_action('fluentform/before_remove_form_meta', $meta->meta_key, $formId, $meta);`
+
+This action is located in `FluentForm\App\Services\Settings\SettingsService::remove()`.
 
 </explain-block>
 

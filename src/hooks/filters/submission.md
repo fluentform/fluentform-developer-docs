@@ -1,6 +1,6 @@
 # Submission Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="44 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="49 Filters" />
 
 These filters let you modify submission data, responses, and entry display.
 
@@ -766,6 +766,39 @@ This filter is located in FluentForm\App\Helpers\Helper -> getReportableInputs()
 
 </explain-block>
 
+<explain-block title="fluentform/share_link_required_key">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The share key a submission must carry, or an empty string when the form accepts entries from anywhere. When a key is returned, submissions, file uploads and saved drafts without it are refused. Users with a Fluent Forms permission on the form can still submit and save drafts. Return the key only while the page that hands it out is live, or no visitor can submit.
+
+**Parameters**
+
+- `$requiredKey` (string) The key required so far. Default `''`
+- `$form` (object) The form
+
+**Usage**
+
+```php
+add_filter('fluentform/share_link_required_key', function ($requiredKey, $form) {
+    if (12 === (int) $form->id) {
+        return get_option('acme_form_12_share_key', '');
+    }
+
+    return $requiredKey;
+}, 10, 2);
+```
+
+**Reference**
+
+`apply_filters('fluentform/share_link_required_key', '', $form);`
+
+This filter is located in `FluentForm\App\Services\Form\FormValidationService::validateShareLinkKey()`, and in Pro's file uploader and draft saving.
+
+</explain-block>
+
 <explain-block title="fluentform/show_payment_entries">
 
 You can toggle status of payment submission to show by using this filter.
@@ -873,6 +906,36 @@ add_filter('fluentform/single_response_input_labels', function ($labels, $formId
 `apply_filters('fluentform/single_response_input_labels', $formMeta['labels'], $this->formId);`
 
 This filter is located in FluentFormPro\src\classes\StepFormEntries -> getstepFormEntry()
+
+</explain-block>
+
+<explain-block title="fluentform/skip_submission_success_event">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Whether the browser skips the `fluentform_form_submitted` event for this response. Spam submissions skip it by default, so analytics and conversion scripts listening for it don't count them.
+
+**Parameters**
+
+- `$skip` (bool) Whether to skip it. Default: whether the submission was marked as spam
+- `$returnData` (array) The response sent to the browser
+- `$form` (object) The form
+
+**Usage**
+
+```php
+add_filter('fluentform/skip_submission_success_event', function ($skip, $returnData, $form) {
+    return $skip || !empty($returnData['acme_test_submission']);
+}, 10, 3);
+```
+
+**Reference**
+
+`apply_filters('fluentform/skip_submission_success_event', (bool) $isSpam, $returnData, $form);`
+
+This filter is located in `FluentForm\App\Services\Form\SubmissionHandlerService::flagSkipSuccessEvent()`.
 
 </explain-block>
 
