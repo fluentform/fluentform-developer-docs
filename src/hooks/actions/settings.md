@@ -209,7 +209,7 @@ add_action('fluentform/after_tools_container', function() {
 
 `do_action('fluentform/after_tools_container');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
@@ -235,7 +235,7 @@ add_action('fluentform/after_tools_wrapper', function() {
 
 `do_action('fluentform/after_tools_wrapper');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
@@ -368,7 +368,7 @@ add_action('fluentform/before_tools_container', function() {
 
 `do_action('fluentform/before_tools_container');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
@@ -394,7 +394,7 @@ add_action('fluentform/before_tools_wrapper', function() {
 
 `do_action('fluentform/before_tools_wrapper');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 

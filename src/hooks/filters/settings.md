@@ -510,7 +510,7 @@ add_filter('fluentform/dashboard_notices', function ($notices) {
 
 `apply_filters('fluentform/dashboard_notices', $notices);`
 
-This filter is located in FluentForm\app\views\admin\all_entries.php
+This filter is located in `app/Views/admin/modern_all_forms.php`, `modern_entries.php` and `modern_reports.php`.
 
 </explain-block>
 

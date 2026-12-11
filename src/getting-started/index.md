@@ -90,5 +90,5 @@ Check with `FluentForm\App\Modules\Acl::hasPermission($cap)` or `Acl::verifyRequ
 ## Hook prefix convention
 
 ::: warning
-All hooks fire with the `fluentform/` slash prefix (e.g. `do_action('fluentform/submission_inserted', ...)`). Older `fluentform_` underscore-prefixed hooks still fire via `do_action_deprecated()` for back-compat but will be removed in 7.0. See the [6.2.0 upgrade guide](/upgrade-guide/6.2.0/) for migration details.
+All hooks fire with the `fluentform/` slash prefix (e.g. `do_action('fluentform/submission_inserted', ...)`). Older `fluentform_` underscore-prefixed hooks still fire via `do_action_deprecated()` for back-compat, and log a deprecation notice when `WP_DEBUG` is enabled. See the [6.2.0 upgrade guide](/upgrade-guide/6.2.0/) for migration details.
 :::

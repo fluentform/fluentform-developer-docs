@@ -50,6 +50,34 @@ The callback gets a registrar, not the route list. Call `registrar.add()` once p
 It sends a user away before the screen loads data it can't read. It does not protect anything: your REST routes must check the permission on the server.
 :::
 
+## Link your screen from the top bar
+
+A route has no link until you add one. Add it to the top bar on `fluentform/admin_app_nav_items`, with the route's path:
+
+```php
+add_filter('fluentform/admin_app_nav_items', function ($items) {
+    $items[] = [
+        'key'        => 'acme-report',
+        'label'      => __('Acme Report', 'acme'),
+        'route'      => '/acme-report',
+        'capability' => 'fluentform_entries_viewer',
+    ];
+
+    return $items;
+});
+```
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `key` | yes | Unique in the bar. Set the route's `meta.active` to the same key to highlight the item on your screen. |
+| `label` | yes | The link text. |
+| `route` | `route` or `page` | Your route's path. The link opens it in place. |
+| `page` | `route` or `page` | An admin page slug, for a link to a PHP page instead. |
+| `inMore` | no | `true` puts the link under **More**. |
+| `capability` | no | A Fluent Forms permission. The link shows only to users who hold it. |
+
+An item with a missing or empty field is dropped, and the rest of the bar still renders. Hiding the link is not access control: your screen's data routes must still check the permission.
+
 ## Loading your data
 
 The admin's own screen loader serves core screens only. Load your data in your component's `created()`, from your own REST route:

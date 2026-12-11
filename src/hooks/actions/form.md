@@ -27,7 +27,7 @@ add_action('fluentform/after_all_forms_render', function() {
 
 `do_action('fluentform/after_all_forms_render');`
 
-This hook is located in `fluentform/app/Views/admin/all_forms.php`.
+This hook is located in `app/Views/admin/modern_all_forms.php`.
 
 </explain-block>
 
@@ -54,7 +54,7 @@ add_action('fluentform/after_documentation_wrapper', function() {
 
 `do_action('fluentform/after_documentation_wrapper');`
 
-This hook is located in `fluentform/app/Views/admin/docs/index.php`.
+This hook is located in `app/Views/admin/modern_support.php`.
 
 </explain-block>
 
@@ -103,7 +103,7 @@ add_action('fluentform/after_form_entry_app', function ($form_id) {
 
 `do_action('fluentform/after_form_entry_app', $form_id);`
 
-This action is located in `app/Views/admin/form/entries.php` (line 14).
+This action is located in `app/Views/admin/modern_form_entries.php`.
 
 </explain-block>
 
@@ -241,7 +241,7 @@ add_action('fluentform/after_form_reports_render', function ($value) {
 
 `do_action('fluentform/after_form_reports_render');`
 
-This action is located in `app/Views/admin/reports/index.php` (line 20).
+This action is located in `app/Views/admin/modern_reports.php`.
 
 </explain-block>
 
@@ -316,7 +316,7 @@ add_action('fluentform/before_all_forms_render', function() {
 
 `do_action('fluentform/before_all_forms_render');`
 
-This hook is located in `fluentform/app/Views/admin/all_forms.php`.
+This hook is located in `app/Views/admin/modern_all_forms.php`.
 
 </explain-block>
 
@@ -343,7 +343,7 @@ add_action('fluentform/before_documentation_wrapper', function() {
 
 `do_action('fluentform/before_documentation_wrapper');`
 
-This hook is located in `fluentform/app/Views/admin/docs/index.php`.
+This hook is located in `app/Views/admin/modern_support.php`.
 
 </explain-block>
 
@@ -392,7 +392,7 @@ add_action('fluentform/before_form_entry_app', function ($form_id) {
 
 `do_action('fluentform/before_form_entry_app', $form_id);`
 
-This action is located in `app/Views/admin/form/entries.php` (line 5).
+This action is located in `app/Views/admin/modern_form_entries.php`.
 
 </explain-block>
 
@@ -444,7 +444,7 @@ add_action('fluentform/before_form_reports_render', function ($value) {
 
 `do_action('fluentform/before_form_reports_render');`
 
-This action is located in `app/Views/admin/reports/index.php` (line 11).
+This action is located in `app/Views/admin/modern_reports.php`.
 
 </explain-block>
 

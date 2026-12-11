@@ -14,6 +14,8 @@ An add-on adds a screen to a form's settings, or to Global Settings, with one re
 | A form's settings | `formScreens` | `fluentform_admin_form_screens` | `#/form-settings/x/<key>` |
 | Global Settings | `settingsScreens` | `fluentform_admin_settings_screens` | `#/settings/x/<key>` |
 
+To add a panel to a form's Appearance screen, see [Appearance panels](#appearance-panels). For an add-on license screen, see [A license screen for your add-on](#a-license-screen-for-your-add-on).
+
 This page assumes your module is already loaded. See [Load your module](/admin-ui/#_1-load-your-module).
 
 ## Register a screen
@@ -116,6 +118,20 @@ addAction(hooks.formScreens, 'acme', (registrar) => {
 
 This lets you ship the Vue screen without moving the row. Sites before %RELEASE_7% keep the PHP page.
 
+## Hiding a core screen on a form
+
+`fluentform/admin_app_form_settings_screens` lists the core form settings screens and whether each is available on a form. Set a key to `false` to remove the row, and its URL, from that form:
+
+```php
+add_filter('fluentform/admin_app_form_settings_screens', function ($screens, $formId) {
+    $screens['compliance'] = false;
+
+    return $screens;
+}, 10, 2);
+```
+
+The filter covers core screens only. Add your own with `hooks.formScreens`.
+
 ## Errors
 
 A screen that throws while rendering is replaced by an error notice, and the rest of the admin keeps working. The notice links to the PHP page only for a row you took over from PHP; a new row has no PHP page to link.
@@ -137,3 +153,83 @@ registrar.add({ key: 'acme-timing', title: 'Acme Timing', component: AcmeScreen,
 - **A component** (`icon: Timer`) renders in the row's 20px box with `fill: currentColor`. The import map can't tree-shake, so the first add-on to import from `@fluentform/element-plus-icons` loads the whole icon chunk, about 44 KB gzipped, on every admin page. Prefer a name or your own file unless your screen imports that chunk anyway.
 
 If more than one is given, the component wins, then `iconUrl`, then the name. A malformed value is logged and ignored: the screen still registers, with the default icon.
+
+## Appearance panels
+
+A form's Appearance screen shows tabs of panels beside a live preview. Pro adds its form styler this way. Register a panel with `hooks.appearancePanels`:
+
+```js
+addAction(hooks.appearancePanels, 'acme', (registrar, { formId }) => {
+    registrar.add({ key: 'acme-colors', title: 'Acme Colors', tab: 'elements', order: 50, component: AcmeColors });
+});
+```
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `key` | yes | Unique among the panels. |
+| `component` | yes | Your Vue component. |
+| `title` | no | Defaults to `key`. |
+| `tab` | no | `elements` (default), `messages` or `import` on a classic form; `elements`, `messages` or `behavior` on a conversational form. |
+| `order` | no | Lowest first. Default `100`, ties sorted by key. |
+
+Panels are collected once when the screen opens, so register them from your module's top level.
+
+Your component receives `formId`, `tab` and `appVars`. The screen's Save button saves for every panel:
+
+- Emit `dirty` with `true` when the user changes something. Save turns on, and the admin asks before the user leaves with unsaved changes. Emit `dirty` with `false` once your save succeeds.
+- Give the component a `save()` method. Save calls it on every mounted panel that has one.
+- Emit `ready` with `false` while your settings are loading and `true` once they're in. Save waits until every panel is ready, so a click can't overwrite stored settings with an empty form.
+- Emit `saving` with `true` while your save runs, and `false` when it ends.
+
+A panel that throws while rendering is hidden, and the other panels keep working.
+
+### Discarded changes
+
+When the user discards unsaved changes, the admin remounts the screen and fires `hooks.discard`. A remount resets your component, but not state kept outside it, such as a store at your module's top level. Reset that state here:
+
+```js
+addAction(hooks.discard, 'acme', () => {
+    acmeStore.reset();
+});
+```
+
+## A license screen for your add-on
+
+Global Settings has a License screen for Fluent Forms Pro. An add-on can get the same screen for its own license by declaring it on `fluentform/admin_app_addon_license_screens`. The admin draws the screen; your add-on supplies three REST routes.
+
+```php
+add_filter('fluentform/admin_app_addon_license_screens', function ($screens) {
+    $screens['acme'] = [
+        'title'           => __('Acme License', 'acme'),
+        'rest'            => 'acme-license',
+        'legacy_sub_page' => 'acme_license',
+    ];
+
+    return $screens;
+});
+```
+
+- `title`: the screen's title.
+- `rest`: your route prefix in the `fluentform/v1` namespace: `a-z`, `0-9` and `-` only.
+- `legacy_sub_page`: optional. The `sub_page` of your PHP license page, so its old URL redirects to the new screen.
+
+The screen opens at `#/settings/other/license/<key>`, and only for users with `fluentform_full_access`. It calls:
+
+| Method | Route | Does |
+| --- | --- | --- |
+| `GET` | `fluentform/v1/<rest>` | Returns the license state |
+| `POST` | `fluentform/v1/<rest>` | Activates the key sent as `license_key` |
+| `DELETE` | `fluentform/v1/<rest>` | Deactivates the license |
+
+`POST` and `DELETE` may return the state directly, or wrapped as `{ message, license_data }`. The screen reads these fields from the state:
+
+| Field | Description |
+| --- | --- |
+| `status` | `unregistered`, `valid`, `expired` or `disabled` |
+| `license_key_masked` | The key with most characters hidden, or empty when no key is saved. Never send the key itself. |
+| `is_expired` | `true` once the license and its grace period have ended |
+| `expires_human` | The expiry date, ready to show |
+| `error_message` | Why a saved key isn't working |
+| `renew_url`, `purchase_url` | Optional links shown on the expired and setup states |
+
+Protect all three routes with `fluentform_full_access` on the server.

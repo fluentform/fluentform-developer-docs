@@ -27,7 +27,9 @@ Fluent Forms %RELEASE_7% replaces the admin with one Vue 3 app. If your add-on p
 | A Global Settings screen (`fluentform/global_settings_components`, `fluentform/global_settings_menu` and `fluentform/global_settings_component_{component}`) | [`hooks.settingsScreens`](/admin-ui/settings-screens/) |
 | An Integrations page tab (`fluentform/addons_extra_menu` and `fluentform/addons_page_render_{key}`) | [`hooks.settingsScreens`](/admin-ui/settings-screens/), or a route of your own |
 | A panel on the entry page (`fluentform/submission_cards`, `fluentform/submissions_widgets`) | Both still work. For a Vue panel, use the [entry page slots](/admin-ui/entry-slots/) |
-| HTML before or after a page, a notice bar, or a menu bar extra | Not supported. Show it inside your own screen |
+| A notice bar | [`fluentform/admin_app_notices`](/admin-ui/#admin-notices) |
+| A link in the top menu bar | [`fluentform/admin_app_nav_items`](/admin-ui/screens/#link-your-screen-from-the-top-bar) |
+| HTML before or after a page | Not supported. Show it inside your own screen |
 
 ## Hooks not supported from %RELEASE_7%
 
@@ -48,6 +50,7 @@ These hooks still exist, but from %RELEASE_7% don't rely on them: they don't run
 - `fluentform/before_global_settings_wrapper`, `fluentform/after_global_settings_wrapper`
 - `fluentform/before_global_settings_option_render`, `fluentform/after_global_settings_option_render`
 - `fluentform/before_form_settings_app`, `fluentform/after_form_settings_app`
+- `fluentform/before_form_settings_render`, `fluentform/after_form_settings_render`
 
 **Menus, navigation and notices**
 

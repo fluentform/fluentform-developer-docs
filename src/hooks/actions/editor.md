@@ -27,7 +27,7 @@ add_action('fluentform/after_all_entries_render', function() {
 
 `do_action('fluentform/after_all_entries_render');`
 
-This hook is located in `fluentform/app/views/admin/all_entries.php`.
+This hook is located in `app/Views/admin/modern_entries.php`.
 
 </explain-block>
 
@@ -98,7 +98,7 @@ add_action('fluentform/before_all_entries_render', function() {
 
 `do_action('fluentform/before_all_entries_render');`
 
-This hook is located in `fluentform/app/views/admin/all_entries.php`.
+This hook is located in `app/Views/admin/modern_entries.php`.
 
 </explain-block>
 

@@ -19,6 +19,10 @@ That changes how an add-on extends the admin:
 | A screen of your own, such as a report or a list | `hooks.routes` | [Your Own Screen](/admin-ui/screens/) |
 | A screen in a form's settings, or in Global Settings | `hooks.formScreens`, `hooks.settingsScreens` | [Settings Screens](/admin-ui/settings-screens/) |
 | A panel on the single entry page | `hooks.entryMainSlot`, `hooks.entrySidebarSlot` | [Entry Page Slots](/admin-ui/entry-slots/) |
+| A panel on a form's Appearance screen | `hooks.appearancePanels` | [Appearance panels](/admin-ui/settings-screens/#appearance-panels) |
+| A link in the top bar | `fluentform/admin_app_nav_items` (PHP) | [Link your screen from the top bar](/admin-ui/screens/#link-your-screen-from-the-top-bar) |
+| A license screen for your add-on | `fluentform/admin_app_addon_license_screens` (PHP) | [A license screen for your add-on](/admin-ui/settings-screens/#a-license-screen-for-your-add-on) |
+| A notice at the top of the admin | `fluentform/admin_app_notices` (PHP) | [Admin notices](#admin-notices) |
 
 FluentCRM and FluentCart extend their admin the same way, so the pattern carries across the Fluent plugins.
 
@@ -93,6 +97,16 @@ The admin publishes these modules through an import map. Import them by name; do
 | `@fluentform/ui` | The admin's UI kit. See [UI kit](#ui-kit) |
 | `@fluentform/element-plus` | The admin's Element Plus |
 | `@fluentform/element-plus-icons` | Element Plus icons |
+
+To share a module of your own between add-ons, add its name on `fluentform/admin_app_import_map`. Leave the `@fluentform/*` entries as they are.
+
+```php
+add_filter('fluentform/admin_app_import_map', function ($imports) {
+    $imports['@acme/shared'] = plugins_url('assets/shared.js', ACME_PLUGIN_FILE);
+
+    return $imports;
+});
+```
 
 ::: danger Never bundle your own Vue or `@wordpress/hooks`
 A second copy is a second instance, not a bigger bundle.
@@ -177,6 +191,49 @@ Every component, yours included, can use these globals:
 - `this.$toast`: `success`, `error`, `warning` and `info`, each taking a message.
 - `this.$can(permission)`: whether the user holds a Fluent Forms permission. Use it to hide controls; the server must still check.
 - `this.$rest`: a client for the Fluent Forms REST namespace only. Call your own routes with `wp.apiFetch`.
+
+## Admin notices
+
+A notice printed on a PHP page hook doesn't show in the app. Register it on `fluentform/admin_app_notices`, and the admin draws it above its screens:
+
+```php
+add_filter('fluentform/admin_app_notices', function ($notices) {
+    $notices['acme_setup'] = [
+        'notice'     => AcmeSetupNotice::class,
+        'capability' => 'fluentform_settings_manager',
+    ];
+
+    return $notices;
+});
+
+class AcmeSetupNotice
+{
+    public static function isEligible()
+    {
+        return !get_option('acme_api_key');
+    }
+
+    public static function getMessage()
+    {
+        return [
+            'title'   => __('Finish setting up Acme', 'acme'),
+            'message' => __('Add your API key to start syncing entries.', 'acme'),
+            'links'   => [
+                ['type' => 'link', 'btn_text' => __('Add key', 'acme'), 'href' => admin_url('admin.php?page=acme')],
+                ['type' => 'snooze', 'btn_text' => __('Later', 'acme'), 'href' => ''],
+                ['type' => 'dismiss', 'btn_text' => __('Dismiss', 'acme'), 'href' => ''],
+            ],
+        ];
+    }
+}
+```
+
+- **Key:** lowercase letters, numbers, `_` and `-`. A core notice's key can't be replaced.
+- **`notice`:** a class with static `isEligible()` and `getMessage()`. The notice shows while `isEligible()` returns `true`.
+- **`capability`:** the Fluent Forms permission needed to snooze or dismiss it.
+- **`hide_on`:** optional. Screen keys to hide it on, such as `['tools']`.
+- **Link types:** `link` opens `href`. `snooze` hides the notice for 15 days and `dismiss` hides it for good, for every user of the site. `review` opens `href` and hides it for good.
+- **`message`** goes through `wp_kses_post()`, so basic HTML is kept.
 
 ## Security
 
