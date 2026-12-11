@@ -1,6 +1,6 @@
 # Submission Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="14 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="17 Hooks" />
 
 These hooks fire during form submission processing — before, during, and after a submission is saved.
 
@@ -339,6 +339,87 @@ add_action('fluentform/submission_note_stored', function ($submissionMetaId, $su
 `do_action('fluentform/submission_note_stored', $submissionMeta->id, $submissionMeta);`
 
 This action is located in `fluentform/app/Services/Submission/SubmissionService.php -> storeNote()`.
+
+</explain-block>
+
+<explain-block title="fluentform/submission_note_updated">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+This action runs after a submission note is edited.
+
+**Parameters**
+- `$noteId` (int) Note ID
+- `$note` (object) The updated note (`SubmissionMeta`)
+
+**Usage:**
+```php
+add_action('fluentform/submission_note_updated', function ($noteId, $note) {
+   // Do your stuff
+}, 10, 2);
+```
+
+**Reference**
+
+`do_action('fluentform/submission_note_updated', $note->id, $note);`
+
+This action is located in `fluentform/app/Services/Submission/SubmissionService.php -> updateNote()`, behind the `PUT submissions/{entry_id}/notes/{note_id}` REST route.
+
+</explain-block>
+
+<explain-block title="fluentform/before_submission_note_deleted">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+This action runs before a submission note is deleted, while the note still exists.
+
+**Parameters**
+- `$noteId` (int) Note ID
+- `$note` (object) The note about to be deleted (`SubmissionMeta`)
+
+**Usage:**
+```php
+add_action('fluentform/before_submission_note_deleted', function ($noteId, $note) {
+   // Do your stuff
+}, 10, 2);
+```
+
+**Reference**
+
+`do_action('fluentform/before_submission_note_deleted', $deletedId, $note);`
+
+This action is located in `fluentform/app/Services/Submission/SubmissionService.php -> deleteNote()`, behind the `DELETE submissions/{entry_id}/notes/{note_id}` REST route.
+
+</explain-block>
+
+<explain-block title="fluentform/submission_note_deleted">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+This action runs after a submission note is deleted.
+
+**Parameters**
+- `$noteId` (int) The deleted note's ID
+- `$submissionId` (int) Submission ID
+
+**Usage:**
+```php
+add_action('fluentform/submission_note_deleted', function ($noteId, $submissionId) {
+   // Do your stuff
+}, 10, 2);
+```
+
+**Reference**
+
+`do_action('fluentform/submission_note_deleted', $deletedId, $submissionId);`
+
+This action is located in `fluentform/app/Services/Submission/SubmissionService.php -> deleteNote()`.
 
 </explain-block>
 

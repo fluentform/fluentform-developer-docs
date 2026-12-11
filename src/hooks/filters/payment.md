@@ -1,8 +1,68 @@
 # Payment Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="87 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="89 Filters" />
 
 These filters let you modify payment processing, order items, statuses, receipts, and gateway-specific settings.
+
+<explain-block title="fluentform/card_brand_icons">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Card brand images shown in the admin's payment views, such as Transactions and an entry's payment details. Add a brand, or replace an image.
+
+**Parameters**
+
+- `$cardBrands` (array) Card brand => image URL. Core ships `visa`, `paypal`, `mastercard`, `amex`, `discover` and `jcb`.
+
+**Usage**
+
+```php
+add_filter('fluentform/card_brand_icons', function ($cardBrands) {
+    $cardBrands['unionpay'] = plugins_url('img/unionpay.svg', __FILE__);
+
+    return $cardBrands;
+}, 10, 1);
+```
+
+**Reference**
+
+`apply_filters('fluentform/card_brand_icons', $cardBrands);`
+
+This filter is located in `FluentForm\App\Modules\Registerer\Menu`, in the admin's localized data.
+
+</explain-block>
+
+<explain-block title="fluentform/payment_method_icons">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Payment gateway logos shown in the admin's payment views, keyed by the `payment_method` slug. A custom gateway registers its own logo here.
+
+**Parameters**
+
+- `$paymentIcons` (array) Payment method slug => image URL. Core ships `offline`, `paypal`, `stripe`, `square`, `razorpay`, `paddle`, `mollie`, `paystack` and `authorizenet`.
+
+**Usage**
+
+```php
+add_filter('fluentform/payment_method_icons', function ($paymentIcons) {
+    $paymentIcons['acme_pay'] = plugins_url('img/acme-pay.svg', __FILE__);
+
+    return $paymentIcons;
+}, 10, 1);
+```
+
+**Reference**
+
+`apply_filters('fluentform/payment_method_icons', $paymentIcons);`
+
+This filter is located in `FluentForm\App\Modules\Registerer\Menu`, in the admin's localized data.
+
+</explain-block>
 
 <explain-block title="fluentform/accepted_currencies">
 

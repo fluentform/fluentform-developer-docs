@@ -27,7 +27,11 @@ This action is located in `fluentform/app/Modules/Registerer/AdminBar.php`
 
 </explain-block>
 
-<explain-block title="fluentform/after_form_settings_app">
+<explain-block title="fluentform/after_form_settings_app" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -52,7 +56,11 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 
 </explain-block>
 
-<explain-block title="fluentform/after_global_menu">
+<explain-block title="fluentform/after_global_menu" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -75,7 +83,11 @@ This action is located in `app/Views/admin/global_menu.php` (line 116).
 
 </explain-block>
 
-<explain-block title="fluentform/after_global_menu_render">
+<explain-block title="fluentform/after_global_menu_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -98,7 +110,11 @@ This action is located in `app/Views/admin/global_menu.php` (line 187).
 
 </explain-block>
 
-<explain-block title="fluentform/after_global_settings_option_render">
+<explain-block title="fluentform/after_global_settings_option_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -120,7 +136,11 @@ This action is located in `fluentform/app/Views/admin/settings/settings.php`
 
 </explain-block>
 
-<explain-block title="fluentform/after_global_settings_wrapper">
+<explain-block title="fluentform/after_global_settings_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -167,7 +187,11 @@ This action is located in `fluentform/app/Services/Settings/SettingsService.php`
 
 </explain-block>
 
-<explain-block title="fluentform/after_tools_container">
+<explain-block title="fluentform/after_tools_container" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -185,11 +209,15 @@ add_action('fluentform/after_tools_container', function() {
 
 `do_action('fluentform/after_tools_container');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/after_tools_wrapper">
+<explain-block title="fluentform/after_tools_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -207,11 +235,15 @@ add_action('fluentform/after_tools_wrapper', function() {
 
 `do_action('fluentform/after_tools_wrapper');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/before_form_settings_app">
+<explain-block title="fluentform/before_form_settings_app" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -236,7 +268,11 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 
 </explain-block>
 
-<explain-block title="fluentform/before_global_settings_option_render">
+<explain-block title="fluentform/before_global_settings_option_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -258,7 +294,11 @@ This action is located in `fluentform/app/Views/admin/settings/settings.php`
 
 </explain-block>
 
-<explain-block title="fluentform/before_global_settings_wrapper">
+<explain-block title="fluentform/before_global_settings_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -306,7 +346,11 @@ This action is located in `src/classes/DraftSubmissionsManager.php` (line 108).
 
 </explain-block>
 
-<explain-block title="fluentform/before_tools_container">
+<explain-block title="fluentform/before_tools_container" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -324,11 +368,15 @@ add_action('fluentform/before_tools_container', function() {
 
 `do_action('fluentform/before_tools_container');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/before_tools_wrapper">
+<explain-block title="fluentform/before_tools_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -346,7 +394,7 @@ add_action('fluentform/before_tools_wrapper', function() {
 
 `do_action('fluentform/before_tools_wrapper');`
 
-This action is located in `fluentform/app/Views/admin/tools/index.php`
+This action is located in `app/Views/admin/modern_tools.php`.
 
 </explain-block>
 
@@ -453,7 +501,11 @@ This action is located in `fluentform/app/Views/email/template/footer.php`
 
 </explain-block>
 
-<explain-block title="fluentform/form_settings_container_{$current_route}">
+<explain-block title="fluentform/form_settings_container_{$current_route}" classic>
+
+::: warning Fallback only from %RELEASE_7%
+From %RELEASE_7%, this hook draws an add-on screen only on its PHP page, which the admin links to until the add-on registers a Vue screen. This fallback is deprecated. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -480,7 +532,11 @@ This action is located in `fluentform/app/Views/admin/form/settings_wrapper.php`
 
 </explain-block>
 
-<explain-block title="fluentform/global_settings_component_{$current_component}">
+<explain-block title="fluentform/global_settings_component_{$current_component}" classic>
+
+::: warning Fallback only from %RELEASE_7%
+From %RELEASE_7%, this hook draws an add-on screen only on its PHP page, which the admin links to until the add-on registers a Vue screen. This fallback is deprecated. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**

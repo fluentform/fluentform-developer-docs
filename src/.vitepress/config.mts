@@ -5,7 +5,7 @@ import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
 import { sidebar } from './sidebar.mts'
 import { cleanMarkdown, exportedPages, llmsIndex } from './markdown-export.mts'
-import { withVersions } from './versions.mts'
+import { RELEASE_7, withVersions } from './versions.mts'
 
 const srcDir = fileURLToPath(new URL('..', import.meta.url))
 
@@ -44,6 +44,8 @@ const rewrites: Record<string, string> = Object.fromEntries(
     })
     .filter(([file, target]) => !sources.includes(target) || file === target)
 )
+
+rewrites['upgrade-guide/release-7/index.md'] = `upgrade-guide/${RELEASE_7}/index.md`
 
 /** A folder holding both README.md and index.md served index.md on the old site; keep that. */
 const shadowed = sources.filter(
@@ -219,6 +221,7 @@ export default defineConfig({
           { text: 'CLI', link: '/cli/' },
         ],
       },
+      { text: 'Admin UI', link: '/admin-ui/', activeMatch: '^/admin-ui/' },
       {
         text: 'API',
         items: [
@@ -234,6 +237,7 @@ export default defineConfig({
       {
         text: 'Upgrade Guide',
         items: [
+          { text: `v${RELEASE_7}`, link: `/upgrade-guide/${RELEASE_7}/` },
           { text: 'v6.2.0', link: '/upgrade-guide/6.2.0/' },
         ],
       },

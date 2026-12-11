@@ -483,7 +483,11 @@ This filter is located in FluentForm\App\Modules\Registerer\Menu -> register()
 
 </explain-block>
 
-<explain-block title="fluentform/dashboard_notices">
+<explain-block title="fluentform/dashboard_notices" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 You can use this filter to add dashboard notices.
@@ -506,7 +510,7 @@ add_filter('fluentform/dashboard_notices', function ($notices) {
 
 `apply_filters('fluentform/dashboard_notices', $notices);`
 
-This filter is located in FluentForm\app\views\admin\all_entries.php
+This filter is located in `app/Views/admin/modern_all_forms.php`, `modern_entries.php` and `modern_reports.php`.
 
 </explain-block>
 
@@ -916,32 +920,38 @@ This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormIn
 
 <explain-block title="fluentform/form_inner_route_permission_set">
 
-You can modify Admin Menu Route with permission using this filter.
+**Description**
+
+Maps each per-form route to the Fluent Forms permission a user needs to open it. A route not in the list needs `fluentform_forms_manager`.
+
+The same check runs on a per-form page load and on the Entries screen in the app, so a change here applies to both.
 
 **Parameters**
 
-- `$permission` (array) Admin Permission Set
+- `$permissionSet` (array) Route name => permission
 
 **Usage**
 
 ```php
-add_filter('fluentform/form_inner_route_permission_set', function($permissions) {
-   // Do your stuff here
+add_filter('fluentform/form_inner_route_permission_set', function ($permissionSet) {
+    $permissionSet['reports'] = 'fluentform_forms_manager';
 
-   return $permissions;
+    return $permissionSet;
 }, 10, 1);
-
 ```
 
 **Reference**
 
-`apply_filters('fluentform/form_inner_route_permission_set', [
-'editor'   => 'fluentform_forms_manager',
-'settings' => 'fluentform_forms_manager',
-'entries'  => 'fluentform_entries_viewer'
-]);`
+```php
+apply_filters('fluentform/form_inner_route_permission_set', [
+    'editor'   => 'fluentform_forms_manager',
+    'settings' => 'fluentform_forms_manager',
+    'entries'  => 'fluentform_entries_viewer',
+    'reports'  => 'fluentform_entries_viewer',
+]);
+```
 
-This filter is located in FluentForm\App\Modules\Registerer\AdminBar -> getMenuItems()
+This filter is located in `FluentForm\App\Services\ModernAdmin\Screens::canViewFormRoute()`. Fluent Forms Pro adds its own routes, such as `inventory_list`.
 
 </explain-block>
 
@@ -1274,30 +1284,35 @@ This filter is located in `app/Modules/Registerer/Menu.php` (line 1138).
 
 <explain-block title="fluentform/inner_route_has_permission">
 
-You can check admin menu route has proper permission using this filter.
+**Description**
+
+Decides whether the current user may open a per-form route. Runs after the permission from `fluentform/form_inner_route_permission_set` is checked.
+
+The same check runs on a per-form page load and on the Entries screen in the app. Fluent Forms Pro also applies it to its Inventory screen.
 
 **Parameters**
 
-- `$hasPermission` (boolean) Whether the current route has permission
-- `$route` (string) Route Name
+- `$hasPermission` (bool) Whether the user holds the route's permission for this form
+- `$route` (string) Route name, such as `editor`, `settings`, `entries` or `reports`
 - `$formId` (int) Form ID
 
 **Usage**
 
 ```php
-add_filter('fluentform/inner_route_has_permission', function($hasPermission, $route, $formId) {
-   // Do your stuff here
+add_filter('fluentform/inner_route_has_permission', function ($hasPermission, $route, $formId) {
+    if ('reports' === $route && 12 === (int) $formId) {
+        return current_user_can('manage_options');
+    }
 
-   return $hasPermission;
+    return $hasPermission;
 }, 10, 3);
-
 ```
 
 **Reference**
 
-`apply_filters('fluentform/form_inner_route_permission_set', Acl::hasPermission($toVerifyPermission), $route, $formId);`
+`apply_filters('fluentform/inner_route_has_permission', Acl::hasPermission($permission, $formId), $route, $formId);`
 
-This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormAdminRoute()
+This filter is located in `FluentForm\App\Services\ModernAdmin\Screens::canViewFormRoute()`.
 
 </explain-block>
 

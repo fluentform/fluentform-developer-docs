@@ -17,6 +17,9 @@ hero:
     - theme: alt
       text: Hook Reference
       link: /hooks/actions/
+    - theme: alt
+      text: Extend the Admin
+      link: /admin-ui/
 
 features:
   - title: Architecture
@@ -27,6 +30,10 @@ features:
     details: Action and filter hooks, global functions, helper classes and WP-CLI commands for working with Fluent Forms data.
     link: /hooks/filters/
     linkText: Filter hooks
+  - title: Admin UI (Vue 3)
+    details: Add your own screens, settings screens and entry panels to the admin with Vue 3 components.
+    link: /admin-ui/
+    linkText: Extending the admin
   - title: PHP and REST APIs
     details: Build custom fields, integrations, payment methods and PDF templates, and work with the REST API.
     link: /api/endpoints/
@@ -54,6 +61,18 @@ features:
 - [Global Functions](/global-functions/)
 - [Helper Classes](/helpers/)
 - [CLI](/cli/)
+
+</div>
+
+<div>
+
+### Admin UI
+
+- [Extending the Admin](/admin-ui/)
+- [Your Own Screen](/admin-ui/screens/)
+- [Settings Screens](/admin-ui/settings-screens/)
+- [Entry Page Slots](/admin-ui/entry-slots/)
+- [Upgrade Guide: Fluent Forms %RELEASE_7%](/upgrade-guide/%RELEASE_7%/)
 
 </div>
 

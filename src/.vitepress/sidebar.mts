@@ -411,6 +411,29 @@ export const sidebar: DefaultTheme.Sidebar = {
         }
       ]
     }
+  ],
+  '/admin-ui/': [
+    {
+      text: 'Admin UI (Vue 3)',
+      items: [
+        {
+          text: 'Overview',
+          link: '/admin-ui/'
+        },
+        {
+          text: 'Your Own Screen',
+          link: '/admin-ui/screens'
+        },
+        {
+          text: 'Settings Screens',
+          link: '/admin-ui/settings-screens'
+        },
+        {
+          text: 'Entry Page Slots',
+          link: '/admin-ui/entry-slots'
+        }
+      ]
+    }
   ]
 }
 

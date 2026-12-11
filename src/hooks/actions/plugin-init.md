@@ -4,7 +4,11 @@
 
 These hooks fire during Fluent Forms plugin initialization and loading.
 
-<explain-block title="fluentform/global_menu">
+<explain-block title="fluentform/global_menu" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**

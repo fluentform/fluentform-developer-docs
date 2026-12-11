@@ -4,7 +4,11 @@
 
 These hooks fire during the form editor — initialization, asset loading, and element rendering.
 
-<explain-block title="fluentform/after_all_entries_render">
+<explain-block title="fluentform/after_all_entries_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -23,7 +27,7 @@ add_action('fluentform/after_all_entries_render', function() {
 
 `do_action('fluentform/after_all_entries_render');`
 
-This hook is located in `fluentform/app/views/admin/all_entries.php`.
+This hook is located in `app/Views/admin/modern_entries.php`.
 
 </explain-block>
 
@@ -71,7 +75,11 @@ This action is located in `fluentform/app/Views/admin/no_permission.php`
 
 </explain-block>
 
-<explain-block title="fluentform/before_all_entries_render">
+<explain-block title="fluentform/before_all_entries_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -90,7 +98,7 @@ add_action('fluentform/before_all_entries_render', function() {
 
 `do_action('fluentform/before_all_entries_render');`
 
-This hook is located in `fluentform/app/views/admin/all_entries.php`.
+This hook is located in `app/Views/admin/modern_entries.php`.
 
 </explain-block>
 
