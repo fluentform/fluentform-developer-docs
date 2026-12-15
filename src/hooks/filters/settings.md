@@ -1,6 +1,6 @@
 # Settings Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="72 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="79 Filters" />
 
 These filters let you modify admin settings, global configuration, and permissions.
 
@@ -54,6 +54,163 @@ add_filter('fluentform/addons_extra_menu', function ($menus) {
 `apply_filters('fluentform/addons_extra_menu', $extraMenus);`
 
 This filter is located in FluentForm\App\Modules\Widgets\AddOnModule -> render()
+
+</explain-block>
+
+<explain-block title="fluentform/admin_app_addon_license_screens">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Declare a License screen for your add-on in Global Settings. The admin draws the screen, and your add-on supplies three REST routes. See [A license screen for your add-on](/admin-ui/settings-screens/#a-license-screen-for-your-add-on).
+
+**Parameters**
+
+- `$screens` (array) Key => `title`, `rest` (your `fluentform/v1` route prefix) and optional `legacy_sub_page`
+
+**Usage**
+
+```php
+add_filter('fluentform/admin_app_addon_license_screens', function ($screens) {
+    $screens['acme'] = [
+        'title' => __('Acme License', 'acme'),
+        'rest'  => 'acme-license',
+    ];
+
+    return $screens;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/admin_app_addon_license_screens', []);`
+
+This filter is located in `FluentForm\App\Services\ModernAdmin\SettingsPage::addonLicenseScreens()`.
+
+</explain-block>
+
+<explain-block title="fluentform/admin_app_form_settings_screens">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Which core form settings screens are available on a form. Set a key to `false` to remove the screen, and its URL, from that form. See [Hiding a core screen on a form](/admin-ui/settings-screens/#hiding-a-core-screen-on-a-form).
+
+**Parameters**
+
+- `$screens` (array) Screen key => whether it is available
+- `$formId` (int) The form ID
+
+**Usage**
+
+```php
+add_filter('fluentform/admin_app_form_settings_screens', function ($screens, $formId) {
+    $screens['compliance'] = false;
+
+    return $screens;
+}, 10, 2);
+```
+
+**Reference**
+
+`apply_filters('fluentform/admin_app_form_settings_screens', $screens, $formId);`
+
+This filter is located in `FluentForm\App\Services\ModernAdmin\FormSettingsPage::screens()`.
+
+</explain-block>
+
+<explain-block title="fluentform/admin_app_import_map">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The import map the admin prints for add-on modules. Add a specifier for a module of your own; leave the `@fluentform/*` entries as they are. See [Import the shared modules](/admin-ui/#_2-import-the-shared-modules).
+
+**Parameters**
+
+- `$imports` (array) Bare specifier => module URL
+
+**Usage**
+
+```php
+add_filter('fluentform/admin_app_import_map', function ($imports) {
+    $imports['@acme/shared'] = plugins_url('assets/shared.js', ACME_PLUGIN_FILE);
+
+    return $imports;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/admin_app_import_map', $imports);`
+
+This filter is located in `FluentForm\App\Services\ModernAdmin\Extensions::printAddonImportMap()`.
+
+</explain-block>
+
+<explain-block title="fluentform/admin_app_nav_items">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The links in the admin's top bar. Add one for a screen of your own. See [Link your screen from the top bar](/admin-ui/screens/#link-your-screen-from-the-top-bar).
+
+**Parameters**
+
+- `$items` (array) Items with `key`, `label`, `route` or `page`, and optional `inMore` and `capability`
+
+**Usage**
+
+```php
+add_filter('fluentform/admin_app_nav_items', function ($items) {
+    $items[] = ['key' => 'acme-report', 'label' => __('Acme Report', 'acme'), 'route' => '/acme-report'];
+
+    return $items;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/admin_app_nav_items', $items);`
+
+This filter is located in `FluentForm\App\Services\ModernAdmin\Nav`.
+
+</explain-block>
+
+<explain-block title="fluentform/admin_app_notices">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Notices the admin draws above its screens. Add one for your add-on; core notices can't be replaced. See [Admin notices](/admin-ui/#admin-notices).
+
+**Parameters**
+
+- `$notices` (array) Key => `notice` (a class with static `isEligible()` and `getMessage()`), `capability` and optional `hide_on`
+
+**Usage**
+
+```php
+add_filter('fluentform/admin_app_notices', function ($notices) {
+    $notices['acme_setup'] = [
+        'notice'     => AcmeSetupNotice::class,
+        'capability' => 'fluentform_settings_manager',
+    ];
+
+    return $notices;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/admin_app_notices', $notices);`
+
+This filter is located in `FluentForm\App\Services\ModernAdmin\OwnedNotices::notices()`.
 
 </explain-block>
 
@@ -335,6 +492,43 @@ This filter is located in FluentForm\App\Services\FormBuilder\Components\DateTim
 
 </explain-block>
 
+<explain-block title="fluentform/before_store_form_meta">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Runs on a form settings value just before it is stored, from the form settings REST route and from form import. Return the value to store, changed or not. To refuse it, throw a `FluentForm\Framework\Validator\ValidationException`: the REST route answers with the error, and an import skips the row. If you check a key, register its exact spelling on `fluentform/canonical_form_meta_keys`.
+
+**Parameters**
+
+- `$value` (mixed) The value about to be stored
+- `$metaKey` (string) The settings key
+- `$formId` (int) The form ID
+- `$metaId` (int) The row being updated, or `0` for a new row or an import
+
+**Usage**
+
+```php
+add_filter('fluentform/before_store_form_meta', function ($value, $metaKey, $formId, $metaId) {
+    if ('acme_feeds' === $metaKey && !current_user_can('manage_options')) {
+        throw new \FluentForm\Framework\Validator\ValidationException('', 422, null, [
+            'errors' => ['acme_feeds' => [__('You can\'t change Acme feeds.', 'acme')]],
+        ]);
+    }
+
+    return $value;
+}, 10, 4);
+```
+
+**Reference**
+
+`apply_filters('fluentform/before_store_form_meta', $valueArray, $key, $formId, $metaId);`
+
+This filter is located in `FluentForm\App\Services\Settings\SettingsService::store()` and `FluentForm\App\Services\Transfer\TransferService`.
+
+</explain-block>
+
 <explain-block title="fluentform/block_editor_style_presets">
 
 **Parameters**
@@ -403,6 +597,36 @@ add_filter('fluentform/calculation_field_messages', function ($calculationMessag
 `$calculationMessages = apply_filters('fluentform/calculation_field_messages', $calculationMessages, $form);`
 
 This filter is located in `src/classes/Calculation.php` (line 25).
+
+</explain-block>
+
+<explain-block title="fluentform/canonical_form_meta_keys">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Exact spellings of form settings keys that a `fluentform/before_store_form_meta` listener checks. The database compares keys without regard to case, so without this a variant such as `Acme_Feeds` could be stored and read back as `acme_feeds` without your listener ever matching it. Variants of the keys listed here are refused.
+
+**Parameters**
+
+- `$keys` (string[]) Default `['postFeeds', 'post_settings']`
+
+**Usage**
+
+```php
+add_filter('fluentform/canonical_form_meta_keys', function ($keys) {
+    $keys[] = 'acme_feeds';
+
+    return $keys;
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/canonical_form_meta_keys', ['postFeeds', 'post_settings']);`
+
+This filter is located in `FluentForm\App\Services\Settings\SettingsService::isCanonicalMetaKey()`.
 
 </explain-block>
 
@@ -483,7 +707,11 @@ This filter is located in FluentForm\App\Modules\Registerer\Menu -> register()
 
 </explain-block>
 
-<explain-block title="fluentform/dashboard_notices">
+<explain-block title="fluentform/dashboard_notices" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 You can use this filter to add dashboard notices.
@@ -506,7 +734,7 @@ add_filter('fluentform/dashboard_notices', function ($notices) {
 
 `apply_filters('fluentform/dashboard_notices', $notices);`
 
-This filter is located in FluentForm\app\views\admin\all_entries.php
+This filter is located in `app/Views/admin/modern_all_forms.php`, `modern_entries.php` and `modern_reports.php`.
 
 </explain-block>
 
@@ -916,32 +1144,38 @@ This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormIn
 
 <explain-block title="fluentform/form_inner_route_permission_set">
 
-You can modify Admin Menu Route with permission using this filter.
+**Description**
+
+Maps each per-form route to the Fluent Forms permission a user needs to open it. A route not in the list needs `fluentform_forms_manager`.
+
+The same check runs on a per-form page load and on the Entries screen in the app, so a change here applies to both.
 
 **Parameters**
 
-- `$permission` (array) Admin Permission Set
+- `$permissionSet` (array) Route name => permission
 
 **Usage**
 
 ```php
-add_filter('fluentform/form_inner_route_permission_set', function($permissions) {
-   // Do your stuff here
+add_filter('fluentform/form_inner_route_permission_set', function ($permissionSet) {
+    $permissionSet['reports'] = 'fluentform_forms_manager';
 
-   return $permissions;
+    return $permissionSet;
 }, 10, 1);
-
 ```
 
 **Reference**
 
-`apply_filters('fluentform/form_inner_route_permission_set', [
-'editor'   => 'fluentform_forms_manager',
-'settings' => 'fluentform_forms_manager',
-'entries'  => 'fluentform_entries_viewer'
-]);`
+```php
+apply_filters('fluentform/form_inner_route_permission_set', [
+    'editor'   => 'fluentform_forms_manager',
+    'settings' => 'fluentform_forms_manager',
+    'entries'  => 'fluentform_entries_viewer',
+    'reports'  => 'fluentform_entries_viewer',
+]);
+```
 
-This filter is located in FluentForm\App\Modules\Registerer\AdminBar -> getMenuItems()
+This filter is located in `FluentForm\App\Services\ModernAdmin\Screens::canViewFormRoute()`. Fluent Forms Pro adds its own routes, such as `inventory_list`.
 
 </explain-block>
 
@@ -1274,30 +1508,35 @@ This filter is located in `app/Modules/Registerer/Menu.php` (line 1138).
 
 <explain-block title="fluentform/inner_route_has_permission">
 
-You can check admin menu route has proper permission using this filter.
+**Description**
+
+Decides whether the current user may open a per-form route. Runs after the permission from `fluentform/form_inner_route_permission_set` is checked.
+
+The same check runs on a per-form page load and on the Entries screen in the app. Fluent Forms Pro also applies it to its Inventory screen.
 
 **Parameters**
 
-- `$hasPermission` (boolean) Whether the current route has permission
-- `$route` (string) Route Name
+- `$hasPermission` (bool) Whether the user holds the route's permission for this form
+- `$route` (string) Route name, such as `editor`, `settings`, `entries` or `reports`
 - `$formId` (int) Form ID
 
 **Usage**
 
 ```php
-add_filter('fluentform/inner_route_has_permission', function($hasPermission, $route, $formId) {
-   // Do your stuff here
+add_filter('fluentform/inner_route_has_permission', function ($hasPermission, $route, $formId) {
+    if ('reports' === $route && 12 === (int) $formId) {
+        return current_user_can('manage_options');
+    }
 
-   return $hasPermission;
+    return $hasPermission;
 }, 10, 3);
-
 ```
 
 **Reference**
 
-`apply_filters('fluentform/form_inner_route_permission_set', Acl::hasPermission($toVerifyPermission), $route, $formId);`
+`apply_filters('fluentform/inner_route_has_permission', Acl::hasPermission($permission, $formId), $route, $formId);`
 
-This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormAdminRoute()
+This filter is located in `FluentForm\App\Services\ModernAdmin\Screens::canViewFormRoute()`.
 
 </explain-block>
 
