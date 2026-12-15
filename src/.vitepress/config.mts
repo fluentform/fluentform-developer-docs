@@ -222,11 +222,50 @@ export default defineConfig({
           { text: 'Action Hooks', link: '/hooks/actions/' },
           { text: 'Filter Hooks', link: '/hooks/filters/' },
           { text: 'Global Functions', link: '/global-functions/' },
+          { text: 'PHP API', link: '/php-api/' },
           { text: 'Helper Classes', link: '/helpers/' },
           { text: 'CLI', link: '/cli/' },
         ],
       },
-      { text: 'Admin UI', link: '/admin-ui/', activeMatch: '^/admin-ui/' },
+      {
+        text: 'Guides',
+        activeMatch: '^/guides/',
+        items: [
+          { text: 'Overview', link: '/guides/' },
+          {
+            text: 'Extend Fluent Forms',
+            items: [
+              { text: 'Create a Custom Field', link: '/guides/custom-field/' },
+              { text: 'Custom SmartCode', link: '/guides/custom-smartcode/' },
+              { text: 'Integration Feed Fields', link: '/guides/integration-feed-fields/' },
+            ],
+          },
+          {
+            text: 'Extend the Admin (Vue 3)',
+            items: [
+              { text: 'Overview', link: '/guides/admin-ui/' },
+              { text: 'Your Own Screen', link: '/guides/admin-ui/screens/' },
+              { text: 'Settings Screens', link: '/guides/admin-ui/settings-screens/' },
+              { text: 'Entry Page Slots', link: '/guides/admin-ui/entry-slots/' },
+            ],
+          },
+          {
+            text: 'Snippets',
+            items: [
+              { text: 'Code Snippets', link: '/guides/code-snippets/' },
+              { text: 'Login Form', link: '/guides/login-form/' },
+              { text: 'Validation Examples', link: '/guides/#validation' },
+            ],
+          },
+          {
+            text: 'Reference',
+            items: [
+              { text: 'The $form Object', link: '/guides/form-object/' },
+              { text: 'Submission Data', link: '/guides/submission-data/' },
+            ],
+          },
+        ],
+      },
       {
         text: 'API',
         items: [

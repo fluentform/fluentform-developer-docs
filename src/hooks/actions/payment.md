@@ -1,6 +1,6 @@
 # Payment Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="49 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="50 Hooks" />
 
 These hooks fire during payment processing — rendering, status changes, refunds, subscriptions, and webhooks.
 
@@ -393,30 +393,6 @@ This action is located in `fluentformpro/src/Payments/PaymentMethods/PayPal/API/
 
 </explain-block>
 
-<explain-block title="fluentform/payment_">
-
-<Badge type="tip" vertical="top" text="Pro" />
-
-**Parameters**
-
-- See source
-
-**Usage**
-
-```php
-add_action('fluentform/payment_', function ($value) {
-    // your code
-}, 10, 1);
-```
-
-**Reference**
-
-`do_action('fluentform/payment_' . $status . '_' . $method, $refund, $transaction, $submission);`
-
-This action is located in `src/Payments/PaymentMethods/BaseProcessor.php` (line 655).
-
-</explain-block>
-
 <explain-block title="fluentform/payment_failed">
 
 **Description**
@@ -553,18 +529,20 @@ This action is located in `fluentformpro/src/Payments/Classes/PaymentReceipt.php
 
 <explain-block title="fluentform/payment_refund_updated">
 
-<Badge type="tip" vertical="top" text="Pro" />
+**Description**
+
+This action runs when a gateway reports a new total for a refund that is already recorded on the entry, after the refund row is updated. It fires for the gateways that report refund totals this way (Mollie, Paystack and Razorpay); use `fluentform/payment_refund_updated_{$method}` for one method only.
 
 **Parameters**
 
-- `$existingRefund` — see source
-- `$existingRefund_2` — see source
+- `$refund` (object) The updated refund transaction
+- `$formId` (int) Form ID
 
 **Usage**
 
 ```php
-add_action('fluentform/payment_refund_updated', function ($existingRefund, $existingRefund_2) {
-    // your code
+add_action('fluentform/payment_refund_updated', function ($refund, $formId) {
+    // Do your stuff here
 }, 10, 2);
 ```
 
@@ -572,31 +550,90 @@ add_action('fluentform/payment_refund_updated', function ($existingRefund, $exis
 
 `do_action('fluentform/payment_refund_updated', $existingRefund, $existingRefund->form_id);`
 
-This action is located in `src/Payments/PaymentMethods/BaseProcessor.php` (line 743).
+This action is located in `app/Modules/Payments/PaymentMethods/BaseProcessor.php -> updateRefund()` and `fluentformpro/src/Payments/PaymentMethods/BaseProcessor.php -> updateRefund()`
 
 </explain-block>
 
-<explain-block title="fluentform/payment_refund_updated_">
+<explain-block title="fluentform/payment_refund_updated_{$method}">
 
-<Badge type="tip" vertical="top" text="Pro" />
+**Description**
+
+This action runs when a gateway reports a new total for a refund that is already recorded on the entry, after the refund row is updated. `{$method}` is the payment method key, for example `mollie`, `paystack` or `razorpay`.
 
 **Parameters**
 
-- See source
+- `$refund` (object) The updated refund transaction
+- `$formId` (int) Form ID
 
 **Usage**
 
 ```php
-add_action('fluentform/payment_refund_updated_', function ($value) {
-    // your code
-}, 10, 1);
+add_action('fluentform/payment_refund_updated_mollie', function ($refund, $formId) {
+    // Do your stuff here
+}, 10, 2);
 ```
 
 **Reference**
 
 `do_action('fluentform/payment_refund_updated_' . $method, $existingRefund, $existingRefund->form_id);`
 
-This action is located in `src/Payments/PaymentMethods/BaseProcessor.php` (line 730).
+This action is located in `app/Modules/Payments/PaymentMethods/BaseProcessor.php -> updateRefund()` and `fluentformpro/src/Payments/PaymentMethods/BaseProcessor.php -> updateRefund()`
+
+</explain-block>
+
+<explain-block title="fluentform/payment_refunded">
+
+**Description**
+
+This action runs after a refund is recorded on an entry, from the entry's payment screen or from a gateway webhook. It fires when the refunds add up to the full amount paid. For a partial refund the action is `fluentform/payment_partially-refunded`, with the same parameters.
+
+**Parameters**
+
+- `$refund` (object) The refund transaction
+- `$transaction` (object) The original payment transaction
+- `$submission` (object) The entry
+
+**Usage**
+
+```php
+add_action('fluentform/payment_refunded', function ($refund, $transaction, $submission) {
+    // Do your stuff here
+}, 10, 3);
+```
+
+**Reference**
+
+`do_action('fluentform/payment_' . $status, $refund, $transaction, $submission);`
+
+`$status` is `refunded` or `partially-refunded`. This action is located in `app/Modules/Payments/PaymentMethods/BaseProcessor.php -> refund()` and `fluentformpro/src/Payments/PaymentMethods/BaseProcessor.php -> refund()`
+
+</explain-block>
+
+<explain-block title="fluentform/payment_refunded_{$method}">
+
+**Description**
+
+The same as `fluentform/payment_refunded`, for one payment method only. `{$method}` is the payment method key, for example `stripe`, `paypal` or `test` (the key of offline payments). For a partial refund the action is `fluentform/payment_partially-refunded_{$method}`.
+
+**Parameters**
+
+- `$refund` (object) The refund transaction
+- `$transaction` (object) The original payment transaction
+- `$submission` (object) The entry
+
+**Usage**
+
+```php
+add_action('fluentform/payment_refunded_stripe', function ($refund, $transaction, $submission) {
+    // Do your stuff here
+}, 10, 3);
+```
+
+**Reference**
+
+`do_action('fluentform/payment_' . $status . '_' . $method, $refund, $transaction, $submission);`
+
+This action is located in `app/Modules/Payments/PaymentMethods/BaseProcessor.php -> refund()` and `fluentformpro/src/Payments/PaymentMethods/BaseProcessor.php -> refund()`
 
 </explain-block>
 

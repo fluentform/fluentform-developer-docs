@@ -79,7 +79,8 @@ export function exportedPages(srcDir: string, files: string[], rewrites: Record<
 const SECTIONS: Array<[string, string]> = [
   ['getting-started', 'Getting Started'],
   ['hooks', 'Hooks'],
-  ['admin-ui', 'Admin UI (Vue 3)'],
+  ['guides', 'Guides'],
+  ['php-api', 'PHP API'],
   ['api', 'APIs'],
   ['database', 'Database'],
   ['submission-lifecycle', 'Architecture'],

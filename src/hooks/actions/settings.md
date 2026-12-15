@@ -10,7 +10,7 @@ These hooks fire during admin settings, navigation menus, and configuration scre
 
 **Description**
 
-Fires on every screen of the admin app, before the admin's own script is enqueued. Enqueue your add-on's module here. See [Load your module](/admin-ui/#_1-load-your-module).
+Fires on every screen of the admin app, before the admin's own script is enqueued. Enqueue your add-on's module here. See [Load your module](/guides/admin-ui/#_1-load-your-module).
 
 **Parameters**
 
@@ -89,7 +89,7 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
 
 ::: warning Page load only
-The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/admin-ui/settings-screens/) to add content inside it.
+The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/guides/admin-ui/settings-screens/) to add content inside it.
 :::
 
 **Description**
@@ -333,7 +333,7 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
 
 ::: warning Page load only
-The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/admin-ui/settings-screens/) to add content inside it.
+The admin switches screens without a page reload, so this hook runs only when the page itself loads, and anything it prints sits outside the app. Use a [settings screen](/guides/admin-ui/settings-screens/) to add content inside it.
 :::
 
 **Description**
