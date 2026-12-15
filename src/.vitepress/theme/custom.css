@@ -60,3 +60,119 @@
 .VPHome .vp-doc .home-links ul {
   padding-left: 1.1em;
 }
+
+/* Layout and components follow the FluentCart developer docs. */
+
+.VPNavBarTitle .title {
+  font-size: 11px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.VPSidebarItem .text {
+  font-size: 14px;
+}
+
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.VPDoc .container,
+.VPDoc .content-container,
+.VPContent.has-sidebar .VPContent-main {
+  max-width: 100% !important;
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.vp-doc table {
+  border-collapse: collapse;
+  margin: 16px 0;
+  width: 100%;
+}
+
+.vp-doc table th,
+.vp-doc table td {
+  border: 1px solid var(--vp-c-divider);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.vp-doc table th {
+  background-color: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .vp-doc table {
+    font-size: 14px;
+  }
+
+  .vp-doc table th,
+  .vp-doc table td {
+    padding: 6px 8px;
+  }
+}
+
+.vp-doc details {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  margin-top: 19px;
+  padding: 10px 10px 0;
+}
+
+.vp-doc details[open] {
+  padding: 10px;
+}
+
+.vp-doc details summary {
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.mermaid-diagram {
+  background-color: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  padding: 20px;
+  cursor: zoom-in;
+  transition: box-shadow 0.3s ease;
+}
+
+.mermaid-diagram:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.mermaid-diagram.zoomed {
+  position: fixed;
+  inset: 5vh 5vw;
+  z-index: 10000;
+  margin: 0;
+  overflow: auto;
+  border-radius: 12px;
+  background-color: var(--vp-c-bg);
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.6);
+  cursor: zoom-out;
+}
+
+.mermaid-diagram.zoomed svg {
+  width: 100%;
+  height: 100%;
+  max-width: none !important;
+}
+
+.OAPlaygroundParameters > details {
+  margin-top: 20px;
+  margin-left: 24px;
+}
+
+.OAPlaygroundParameters > details > summary {
+  font-size: 0.9rem;
+}
+
+a[href*="github.com/enzonotario/vitepress-openapi"],
+span:has(> a[href*="github.com/enzonotario/vitepress-openapi"]) {
+  display: none !important;
+}

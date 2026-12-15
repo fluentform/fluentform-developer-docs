@@ -197,7 +197,12 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/assets/img/fluentform-icon1.png',
+    logo: {
+      light: '/brand-images/fluentforms_primary_logo.png',
+      dark: '/brand-images/fluentforms_secondary_logo.png',
+      alt: 'Fluent Forms',
+    },
+    siteTitle: 'Dev Docs',
 
     nav: [
       { text: 'Get Started', link: '/getting-started/' },
