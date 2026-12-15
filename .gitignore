@@ -120,3 +120,7 @@ src/.vuepress/dist/*
 
 # Temp
 .github
+
+# vitepress
+src/.vitepress/cache
+src/.vitepress/dist

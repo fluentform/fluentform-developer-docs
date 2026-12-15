@@ -1,6 +1,6 @@
 # Email Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="26 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="25 Filters" />
 
 These filters let you modify email notifications, templates, headers, and delivery settings.
 
@@ -639,33 +639,6 @@ add_filter('fluentform/email_to', function ($address, $notification, $submittedD
 `apply_filters('fluentform/email_to', $address, $notification, $submittedData, $form);`
 
 This filter is located in FluentForm\app\Services\FormBuilder\Notifications\EmailNotifications -> notify($notification, $submittedData, $form, $entryId = false)
-
-</explain-block>
-
-<explain-block title="fluentform/failed_integration_notify_email_data">
-
-You can modify failed integration email notification by using this filter.
-
-**Parameters**
-
-- `$data` (array) Failed Integration Email Notification
-
-**Usage**
-
-```php
-add_filter('fluentform/failed_integration_notify_email_data', function ($data) {
-    // Do your stuff here
-    
-    return $data;
-}, 10, 1);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/failed_integration_notify_email_data', $data);`
-
-This filter is located in FluentFormPro\src\classes\FailedIntegrationNotification -> broadCast($data)
 
 </explain-block>
 

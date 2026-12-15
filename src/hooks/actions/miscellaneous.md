@@ -1,4 +1,4 @@
-# Conversational Actions
+# Miscellaneous Hooks
 
 <Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="1 Actions" />
 

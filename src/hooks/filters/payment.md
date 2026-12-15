@@ -1,6 +1,6 @@
 # Payment Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="55 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="87 Filters" />
 
 These filters let you modify payment processing, order items, statuses, receipts, and gateway-specific settings.
 
@@ -492,33 +492,6 @@ add_filter('fluentform/payment_confirming_message', function ($message, $submiss
 `'confirming_text'    => apply_filters('fluentform/payment_confirming_message', __('Confirming Payment, Please wait...', 'fluentformpro'), $submission, $this->getForm()),`
 
 This filter is located in `src/Payments/PaymentMethods/Paystack/PaystackProcessor.php` (line 227).
-
-</explain-block>
-
-<explain-block title="fluentform/payment_entries_human_date">
-
-You can use this filter to get payment submission date as human-readable format.
-
-**Parameters**
-
-- `$status` (boolean) Whether Payment Submission Date is in human-readable Format
-
-**Usage**
-
-```php
-add_filter('fluentform/payment_entries_human_date', function ($status) {
-    // Do your stuff here
-    
-    return $status;
-}, 10, 1);
-
-```
-
-**Reference**
-
-`apply_filters('fluentform/payment_entries_human_date', true);`
-
-This filter is located in FluentFormPro\src\Payments\Classes\PaymentEntries -> loadApp()
 
 </explain-block>
 

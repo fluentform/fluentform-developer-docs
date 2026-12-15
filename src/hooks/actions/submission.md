@@ -1,6 +1,6 @@
 # Submission Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="13 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="14 Hooks" />
 
 These hooks fire during form submission processing — before, during, and after a submission is saved.
 
@@ -98,32 +98,6 @@ add_action('fluentform/before_form_actions_processing', function($submissionId, 
 **Reference**
 
 `do_action('fluentform/before_form_actions_processing', $insertId, $this->formData, $this->form);`
-
-This action is located in `fluentform/app/Services/Form/SubmissionHandlerService.php`
-
-</explain-block>
-
-<explain-block title="fluentform/before_insert_payment_form">
-
-**Description**
-
-If the form has payment then this action will be fired before submission. You can use this to do your payment related custom tasks.
-
-**Parameters**
-- `$insertData` Form response data
-- `$formData` Form Raw Data
-- `$form` Form Object
-
-**Usage:**
-```php
-add_action('fluentform/before_insert_payment_form', function ($insertData, $formRawData, $form){
-   // Do your stuff here
-}, 10, 3);
-```
-
-**Reference**
-
-`do_action('fluentform/before_insert_payment_form', $insertData, $formDataRaw, $this->form);`
 
 This action is located in `fluentform/app/Services/Form/SubmissionHandlerService.php`
 

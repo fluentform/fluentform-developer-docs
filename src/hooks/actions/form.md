@@ -1,10 +1,11 @@
 # Form Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="27 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="38 Hooks" />
 
 These hooks fire during form lifecycle events — creation, rendering, deletion, and display.
 
 <explain-block title="fluentform/after_all_forms_render">
+
 
 **Description**
 
@@ -27,6 +28,7 @@ This hook is located in `fluentform/app/Views/admin/all_forms.php`.
 </explain-block>
 
 <explain-block title="fluentform/after_documentation_wrapper">
+
 
 **Description**
 
@@ -72,6 +74,7 @@ This action is located in `app/Models/Form.php` (line 286).
 
 <explain-block title="fluentform/after_form_entry_app">
 
+
 **Parameters**
 
 - `$form_id` — see source
@@ -116,6 +119,7 @@ This action is located in `app/Views/admin/form/form_wrapper.php` (line 95).
 
 <explain-block title="fluentform/after_form_navigation">
 
+
 **Description**
 
 This action runs after add navigation buttons to the admin page header.
@@ -142,6 +146,7 @@ This action is located in `fluentform/app/Views/admin/form/form_wrapper.php`
 </explain-block>
 
 <explain-block title="fluentform/after_form_navigation_{$route}">
+
 
 **Description**
 
@@ -194,6 +199,7 @@ This hook is located in `fluentform/app/Services/FormBuilder/FormBuilder.php`.
 </explain-block>
 
 <explain-block title="fluentform/after_form_reports_render">
+
 
 **Parameters**
 
@@ -265,6 +271,7 @@ This hook is located in fluentform/app/Modules/Acl/Acl.php
 
 <explain-block title="fluentform/before_all_forms_render">
 
+
 **Description**
 
 This action fires before the all form page is rendering.
@@ -286,6 +293,7 @@ This hook is located in `fluentform/app/Views/admin/all_forms.php`.
 </explain-block>
 
 <explain-block title="fluentform/before_documentation_wrapper">
+
 
 **Description**
 
@@ -330,6 +338,7 @@ This action is located in `app/Models/Form.php` (line 263).
 </explain-block>
 
 <explain-block title="fluentform/before_form_entry_app">
+
 
 **Parameters**
 
@@ -377,6 +386,7 @@ This hook is located in `fluentform/app/Services/FormBuilder/FormBuilder.php`.
 </explain-block>
 
 <explain-block title="fluentform/before_form_reports_render">
+
 
 **Parameters**
 
@@ -516,6 +526,7 @@ This action is located in `app/Modules/Registerer/Menu.php` (line 1069).
 
 <explain-block title="fluentform/form_application_view_{$route}">
 
+
 **Description**
 
 This action runs admin page view. You can hook into it and run your script depending on the current route and form ID.
@@ -611,32 +622,6 @@ add_action('fluentform/form_imported', function($form_id) {
 `do_action('fluentform/form_imported', $formId);`
 
 This hook is located in `fluentform/app/Services/Form/FormService.php`.
-
-</explain-block>
-
-<explain-block title="fluentform/init_custom_stylesheet">
-
-**Description**
-
-This action run when a custom style is applied to the form . You can also push your own style using this.
-
-**Parameters**
-- `$selectedStyle`  (string)  Selected style type
-- `$formId`         (int)     Form Id
-
-**Usage:**
-```php
-add_action('fluentform/init_custom_stylesheet', function($selectedStyle, $formId) {
-   // Do your stuffs here
-   // enque style
-}, 10, 2);
-```
-
-**Reference**
-
-`do_action('fluentform/init_custom_stylesheet', $selectedStyle, $formId);`
-
-This action is located in `fluentformpro/src/classes/FormStyler.php`, `fluentform/app/Hooks/actions.php`.
 
 </explain-block>
 

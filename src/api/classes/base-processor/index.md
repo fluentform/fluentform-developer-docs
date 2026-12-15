@@ -1,6 +1,6 @@
 # Base Processor
 <Badge type="tip" vertical="top" text="PAYMENT API" /> <Badge type="tip" vertical="top" text="EXTEND PAYMENT PROCESSOR" />
-The Fluent Forms `BaseProcessor` class offers developers to process payment methods created from the [BasePaymentMethod](/api/classes/base-payment-method) class.
+The Fluent Forms `BaseProcessor` class offers developers to process payment methods created from the [BasePaymentMethod](/api/classes/base-payment-method/) class.
 
 The API Functions are automatically called when the form has the selected payment methods. The BaseProcessor class is located in the pro version of Fluent Forms plugin at `src/Payments/PaymentMethods/BaseProcessor.php`.
 
@@ -359,7 +359,7 @@ public function handleSessionRedirectBack($data)
 ```
 
 ### init()
-You need to override this method using the following hooks. You can call it with your custom payment method class extended from the [BasePaymentMethod](/api/classes/base-payment-method) class. At the bottom of this page, you will see an example implementation of this method with all available parameters of these hooks.
+You need to override this method using the following hooks. You can call it with your custom payment method class extended from the [BasePaymentMethod](/api/classes/base-payment-method/) class. At the bottom of this page, you will see an example implementation of this method with all available parameters of these hooks.
 ```php
 /*
 * $this->method Should match your payment method key

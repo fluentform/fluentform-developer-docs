@@ -6,6 +6,7 @@ These hooks fire during addon page rendering and management.
 
 <explain-block title="fluentform/addons_page_render_{$current_menu_item}">
 
+
 **Description**
 
 This action runs before rendering any addon page , for example PDF addon.
@@ -29,6 +30,7 @@ This hook is located in `fluentform/app/Views/admin/addons/index.php`.
 </explain-block>
 
 <explain-block title="fluentform/addons_page_render_fluentform_pdf_settings">
+
 
 **Description**
 

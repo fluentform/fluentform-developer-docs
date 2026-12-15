@@ -2,7 +2,7 @@
 <Badge type="tip" vertical="top" text="FIELD API" /> <Badge type="tip" vertical="top" text="EXTEND FIELDS" />
 The Fluent Forms `BaseFieldManager` Functions provides developers with a future-proof way to add new form fields easily.
 
-The API Functions are automatically included when Fluent Forms Booted, and they will be available anytime within init hook. The `BaseFieldManager` class is located at in [`fluentform/app/Services/FormBuilder/BaseFieldManager.php`](https://github.com/fluentform/fluentform/blob/master/app/Services/FormBuilder/BaseFieldManager.php).
+The API Functions are automatically included when Fluent Forms Booted, and they will be available anytime within init hook. The `BaseFieldManager` class is located at in [`fluentform/app/Services/FormBuilder/BaseFieldManager.php`](https://github.com/fluentform/fluentform/blob/main/app/Services/FormBuilder/BaseFieldManager.php).
 
 Please check out the GitHub file to get more information.
 
@@ -176,7 +176,7 @@ The code is already self-explanatory. But you have to keep the structure as same
 - editor_options (For Editor)
   - title
   - icon_class
-  - template ([View Available Templates](https://github.com/fluentform/fluentform/tree/master/resources/assets/admin/components/templates))
+  - template ([View Available Templates](https://github.com/fluentform/fluentform/tree/main/resources/assets/admin/components/templates))
 
 Please check our other element implementations in `fluentformpro/src/Components` folder to get an idea about the available attributes.
 
@@ -258,7 +258,7 @@ You have to implement this method and print the final html for your custom eleme
 
 Please check the all element `render(compile())` method in these files.
 
-[https://github.com/fluentform/fluentform/tree/master/app/Services/FormBuilder/Components](https://github.com/fluentform/fluentform/tree/master/app/Services/FormBuilder/Components)
+[https://github.com/fluentform/fluentform/tree/main/app/Services/FormBuilder/Components](https://github.com/fluentform/fluentform/tree/main/app/Services/FormBuilder/Components)
 
 ### Transforming Input Data in Entries/Emails
 Maybe you collected the data as array or key of any dynamic data, and you need to transform that data to anywhere that is viewable at admin panel entries/email/3rd party integrations.

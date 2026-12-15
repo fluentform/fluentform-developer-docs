@@ -1,6 +1,6 @@
 # Settings Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="43 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="72 Filters" />
 
 These filters let you modify admin settings, global configuration, and permissions.
 
@@ -484,6 +484,7 @@ This filter is located in FluentForm\App\Modules\Registerer\Menu -> register()
 </explain-block>
 
 <explain-block title="fluentform/dashboard_notices">
+
 
 You can use this filter to add dashboard notices.
 
@@ -1666,33 +1667,6 @@ add_filter('fluentform/payments_i18n', function ($i18n) {
 `apply_filters('fluentform/payments_i18n', $i18n);`
 
 This filter is located in FluentForm\App\Modules\Registerer\TranslationString -> getPaymentsI18n()
-
-</explain-block>
-
-<explain-block title="fluentform/permission_callback">
-
-This filter checks the permission callback status. You can check the current permission and change the permission status.
-
-**Parameters**
-
-- `$status` (boolean) Permission Status
-- `$permission` (string) Permission Name
-
-**Usage**
-
-```php
-add_filter('fluentform/permission_callback', function($status, $permission) {
-    // Do your staff
-
-    return $status;
-}, 10, 2);
-
-```
-
-**Reference**
-`apply_filters('fluentform/permission_callback', $status, $permission);`
-
-This filter is located in FluentForm\app\Hooks\filters.php
 
 </explain-block>
 

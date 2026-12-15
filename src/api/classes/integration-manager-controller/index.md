@@ -181,7 +181,7 @@ Here is an example of this method.
 In this method you will get three parameters `$list`, `$listId`, `$formId`.
 This method is called after every select option change. When you have field depending on one another, you need to modify subfields based on a primary field you can use this method and return modified data based on one primary field.
 
-For reference check [Mailchimp integration](https://github.com/fluentform/fluentform/blob/master/app/Services/Integrations/MailChimp/MailChimpIntegration.php)
+For reference check [Mailchimp integration](https://github.com/fluentform/fluentform/blob/main/app/Services/Integrations/MailChimp/MailChimpIntegration.php)
 
 ### getSettingsFields
 This method will render input fields for the integration feed settings page, based on the returned input data format. You will get two parameters here `$settings`, `$formId`.
@@ -250,7 +250,7 @@ Required properties for the fields:
 
 All your input field will be generated dynamically based on your provided data. You can later fetch this data using your input keys and use as you need in your integration after form submission. Here is an output screenshot of the above data format.
 
-<img :src="$withBase('/assets/img/modules/custom-integration-feed.png')" alt="Fluent Custom Integration Modules" />
+![Fluent Custom Integration Modules](/assets/img/modules/custom-integration-feed.png)
 In the default settings [getIntegrationDefaults()](/api/classes/integration-manager-controller/#getintegrationdefaults) we gave a value `enabled` as true, that is why you can see that the field with this key `checkbox-single` checked which means it is true.
 
 ### `isConfigured()`
@@ -283,7 +283,7 @@ Adding your integration into the form feeds. Here you will get two parameters `$
 
 Here is screenshot when the integration is pushed :
 
-<img :src="$withBase('/assets/img/modules/push-custom-integration.png')" alt="Fluent Custom Integration Modules" />
+![Fluent Custom Integration Modules](/assets/img/modules/push-custom-integration.png)
 
 If the integration is configured it will push the integration into the form feed or else it will show a message to configure the API. The isConfigured() method, to check if the integration is configured is built in , you just need to call it.
 
@@ -365,7 +365,7 @@ public function saveGlobalSettings($settings)
 ```
 After you have successfully completed this step along with the previous methods, your integration will appear int the fluent form modules list.
 
-<img :src="$withBase('/assets/img/modules/custom-integration.png')" alt="Fluent Custom Integration Modules" />
+![Fluent Custom Integration Modules](/assets/img/modules/custom-integration.png)
 
 After you enable your new integration, you can go to the integration settings page where settings will be displayed according to your global field settings from getGlobalFields.
 

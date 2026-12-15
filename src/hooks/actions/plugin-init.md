@@ -6,6 +6,7 @@ These hooks fire during Fluent Forms plugin initialization and loading.
 
 <explain-block title="fluentform/global_menu">
 
+
 **Description**
 
 This action runs before rendering the admin menu.

@@ -1,6 +1,6 @@
 # Settings Hooks
 
-<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="19 Hooks" />
+<Badge type="tip" vertical="top" text="Action Hooks" /> <Badge type="warning" vertical="top" text="24 Hooks" />
 
 These hooks fire during admin settings, navigation menus, and configuration screens.
 
@@ -29,6 +29,7 @@ This action is located in `fluentform/app/Modules/Registerer/AdminBar.php`
 
 <explain-block title="fluentform/after_form_settings_app">
 
+
 **Description**
 
 This action fires after fluentform plugin is loaded.
@@ -53,6 +54,7 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 
 <explain-block title="fluentform/after_global_menu">
 
+
 **Parameters**
 
 - See source
@@ -74,6 +76,7 @@ This action is located in `app/Views/admin/global_menu.php` (line 116).
 </explain-block>
 
 <explain-block title="fluentform/after_global_menu_render">
+
 
 **Parameters**
 
@@ -97,6 +100,7 @@ This action is located in `app/Views/admin/global_menu.php` (line 187).
 
 <explain-block title="fluentform/after_global_settings_option_render">
 
+
 **Description**
 
 This hook is available before rendering the global settings option page. Fore example Custom CSS/JS page.
@@ -117,6 +121,7 @@ This action is located in `fluentform/app/Views/admin/settings/settings.php`
 </explain-block>
 
 <explain-block title="fluentform/after_global_settings_wrapper">
+
 
 **Description**
 
@@ -164,6 +169,7 @@ This action is located in `fluentform/app/Services/Settings/SettingsService.php`
 
 <explain-block title="fluentform/after_tools_container">
 
+
 **Description**
 
 This action fires after tool settings body render. Do your stuff after tool settings body rendered.
@@ -185,6 +191,7 @@ This action is located in `fluentform/app/Views/admin/tools/index.php`
 
 <explain-block title="fluentform/after_tools_wrapper">
 
+
 **Description**
 
 This action fires after tool settings render. Do your stuff after tool settings rendered.
@@ -205,6 +212,7 @@ This action is located in `fluentform/app/Views/admin/tools/index.php`
 </explain-block>
 
 <explain-block title="fluentform/before_form_settings_app">
+
 
 **Description**
 
@@ -230,6 +238,7 @@ This action is located in `fluentform/app/Views/admin/form/settings.php`
 
 <explain-block title="fluentform/before_global_settings_option_render">
 
+
 **Description**
 
 This action fires on each global settings component before rendering the page.
@@ -250,6 +259,7 @@ This action is located in `fluentform/app/Views/admin/settings/settings.php`
 </explain-block>
 
 <explain-block title="fluentform/before_global_settings_wrapper">
+
 
 **Description**
 
@@ -298,6 +308,7 @@ This action is located in `src/classes/DraftSubmissionsManager.php` (line 108).
 
 <explain-block title="fluentform/before_tools_container">
 
+
 **Description**
 
 This action fires before tool setting body render. Do your stuff before tool settings body rendered.
@@ -319,6 +330,7 @@ This action is located in `fluentform/app/Views/admin/tools/index.php`
 
 <explain-block title="fluentform/before_tools_wrapper">
 
+
 **Description**
 
 This action fires before tool settings render. Do your stuff before tool settings rendered.
@@ -338,45 +350,49 @@ This action is located in `fluentform/app/Views/admin/tools/index.php`
 
 </explain-block>
 
-<explain-block title="fluentform/do_email_report_scheduled_tasks">
+<explain-block title="fluentform_do_email_report_scheduled_tasks">
 
 **Description**
 
-This action fire when register email report schedule task event.
+The daily WP-Cron event that sends the Fluent Forms email summary report.
+
+The name uses an underscore, not the `fluentform/` prefix: it is a cron event name, scheduled with `wp_schedule_event()`.
 
 **Usage:**
 ```php
-add_action('fluentform/do_email_report_scheduled_tasks', function() {
-   // Do your stuff here
-}, 10, 0);
+add_action('fluentform_do_email_report_scheduled_tasks', function () {
+   // Runs once a day
+}, 20, 0);
 ```
 
 **Reference**
 
-`do_action( 'fluentform/do_email_report_scheduled_tasks');`
+`wp_schedule_event(time(), 'daily', 'fluentform_do_email_report_scheduled_tasks');`
 
-This action is located in `fluentform/app/Hooks/Handlers/ActivationHandler.php -> setCronSchedule()`, `fluentform/app/Hooks/actions.php`
+It is scheduled in `fluentform/app/Hooks/actions.php` and `fluentform/app/Services/GlobalSettings/GlobalSettingsHelper.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/do_scheduled_tasks">
+<explain-block title="fluentform_do_scheduled_tasks">
 
 **Description**
 
-This action fire when register schedule task event.
+The WP-Cron event that runs Fluent Forms' scheduled tasks every five minutes. Hook into it to run your own work on the same schedule.
+
+The name uses an underscore, not the `fluentform/` prefix: it is a cron event name, scheduled with `wp_schedule_event()`.
 
 **Usage:**
 ```php
-add_action('fluentform/do_scheduled_tasks', function() {
-   // Do your stuff here
-}, 10, 0);
+add_action('fluentform_do_scheduled_tasks', function () {
+   // Runs every five minutes
+}, 20, 0);
 ```
 
 **Reference**
 
-`do_action( 'fluentform/do_scheduled_tasks');`
+`wp_schedule_event(time(), 'ff_every_five_minutes', 'fluentform_do_scheduled_tasks');`
 
-This action is located in `fluentform/app/Hooks/Handlers/ActivationHandler.php -> setCronSchedule()`, `fluentform/app/Hooks/actions.php`
+It is scheduled in `fluentform/app/Hooks/Handlers/ActivationHandler.php -> setCronSchedule()` and `fluentform/app/Hooks/actions.php`.
 
 </explain-block>
 
@@ -439,6 +455,7 @@ This action is located in `fluentform/app/Views/email/template/footer.php`
 
 <explain-block title="fluentform/form_settings_container_{$current_route}">
 
+
 **Description**
 
 This hook runs before rendering the settings page container.
@@ -464,6 +481,7 @@ This action is located in `fluentform/app/Views/admin/form/settings_wrapper.php`
 </explain-block>
 
 <explain-block title="fluentform/global_settings_component_{$current_component}">
+
 
 **Description**
 

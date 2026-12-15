@@ -6,16 +6,16 @@
 
 Database tables are often related to one another. For example, a form may have many submissions, or submission could be related to the user who submit it. Fluent ORM makes managing and working with these relationships easy, and supports several types of relationships:
 
-- [`One To One`](./relationship/#one-to-one)
-- [`One To Many`](./relationship/#one-to-many)
-- [`Many To Many`](./relationship/#many-to-many)
-- [`Has Many Through`](./relationship/#has-many-through)
-- [`Polymorphic Relations`](./relationship/#polymorphic-relations)
-- [`Many To Many Polymorphic Relations`](./relationship/#many-to-many-polymorphic-relations)
+- [`One To One`](#one-to-one)
+- [`One To Many`](#one-to-many)
+- [`Many To Many`](#many-to-many)
+- [`Has Many Through`](#has-many-through)
+- [`Polymorphic Relations`](#polymorphic-relations)
+- [`Many To Many Polymorphic Relations`](#many-to-many-polymorphic-relations)
 
 ## Defining Relationships
 
-Fluent ORM relationships are defined as methods on your Fluent ORM model classes. Since, like Fluent ORM models themselves, relationships also serve as powerful <a :href="$withBase('/database/query-builder')">query builders</a>, defining relationships as methods provides powerful method chaining and querying capabilities. For example, we may chain additional constraints on this `conversationalMeta` relationship:
+Fluent ORM relationships are defined as methods on your Fluent ORM model classes. Since, like Fluent ORM models themselves, relationships also serve as powerful [query builders](/database/query-builder), defining relationships as methods provides powerful method chaining and querying capabilities. For example, we may chain additional constraints on this `conversationalMeta` relationship:
 ```php
 $form->conversationalMeta()->where('meta_key', 'conversational_settings')->get();
 ```
@@ -514,7 +514,7 @@ foreach ($tag->videos as $video) {
 ```
 
 ### Querying Relations
-Since all types of Fluent ORM relationships are defined via methods, you may call those methods to obtain an instance of the relationship without actually executing the relationship queries. In addition, all types of Fluent ORM relationships also serve as <a :href="$withBase('/database/query-builder')">query builders</a>, allowing you to continue to chain constraints onto the relationship query before finally executing the SQL against your database.
+Since all types of Fluent ORM relationships are defined via methods, you may call those methods to obtain an instance of the relationship without actually executing the relationship queries. In addition, all types of Fluent ORM relationships also serve as [query builders](/database/query-builder), allowing you to continue to chain constraints onto the relationship query before finally executing the SQL against your database.
 
 For example, imagine a blog system in which a `User` model has many associated `Form` models:
 ```php
@@ -541,7 +541,7 @@ $user = FluentForm\App\Models\User::find(1);
  
 $user->forms()->where('status', 'published')->get();
 ```
-You are able to use any of the query builder methods on the relationship, so be sure to explore the <a :href="$withBase('/database/query-builder')">query builders</a> documentation to learn about all the methods that are available to you.
+You are able to use any of the query builder methods on the relationship, so be sure to explore the [query builders](/database/query-builder) documentation to learn about all the methods that are available to you.
 
 ### Relationship Methods Vs. Dynamic Properties
 If you do not need to add additional constraints to an Fluent ORM relationship query, you may access the relationship as if it were a property. For example, continuing to use our `User` and `Form` example models, we may access all of a user's forms like so:
@@ -699,7 +699,7 @@ $users = FluentForm\App\Models\User::with(['forms' => function ($query) {
     $query->where('title', 'like', '%first%');
 }])->get();
 ```
-In this example, Fluent ORM will only eager load forms where the form's title column contains the word first. Of course, you may call other <a :href="$withBase('/database/query-builder')">query builders</a> methods to further customize the eager loading operation:
+In this example, Fluent ORM will only eager load forms where the form's title column contains the word first. Of course, you may call other [query builders](/database/query-builder) methods to further customize the eager loading operation:
 ```php
 $users = FluentForm\App\Models\User::with(['forms' => function ($query) {
     $query->orderBy('created_at', 'desc');
