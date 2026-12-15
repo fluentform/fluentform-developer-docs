@@ -1,0 +1,456 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Fluent Forms REST API",
+    "version": "6.2.18",
+    "description": "The supported endpoints of the `fluentform/v1` REST namespace. To sign requests, see [Authentication](https://developers.fluentforms.com/api/authentication/)."
+  },
+  "servers": [
+    {
+      "url": "https://your-site.com/wp-json/fluentform/v1",
+      "description": "Replace your-site.com with your WordPress site."
+    }
+  ],
+  "security": [
+    {
+      "applicationPassword": []
+    },
+    {
+      "restNonce": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "applicationPassword": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "A WordPress username and Application Password."
+      },
+      "restNonce": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-WP-Nonce",
+        "description": "A `wp_rest` nonce, for requests made from a logged-in browser session."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Forms"
+    },
+    {
+      "name": "Entries"
+    },
+    {
+      "name": "Form Submission"
+    },
+    {
+      "name": "Reports"
+    }
+  ],
+  "paths": {
+    "/forms": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "Form_index",
+        "summary": "List forms",
+        "description": "Handled by `FormController@index`.\n\nChecked by `FormPolicy`: `fluentform_dashboard_access`.\n\nParameters, responses and examples: [Forms](https://developers.fluentforms.com/api/endpoints/forms/).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "FormPolicy",
+        "x-permissions": [
+          "fluentform_dashboard_access"
+        ]
+      }
+    },
+    "/forms/{form_id}": {
+      "get": {
+        "tags": [
+          "Forms"
+        ],
+        "operationId": "Form_find",
+        "summary": "Get a form",
+        "description": "Handled by `FormController@find`.\n\nChecked by `FormPolicy`: `fluentform_forms_manager`.\n\nParameters, responses and examples: [Forms](https://developers.fluentforms.com/api/endpoints/forms/).",
+        "parameters": [
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "FormPolicy",
+        "x-permissions": [
+          "fluentform_forms_manager"
+        ]
+      }
+    },
+    "/submissions": {
+      "get": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "Submission_index",
+        "summary": "List entries",
+        "description": "Handled by `SubmissionController@index`.\n\nChecked by `SubmissionPolicy`: `fluentform_entries_viewer`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_entries_viewer"
+        ]
+      }
+    },
+    "/submissions/{entry_id}": {
+      "get": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "Submission_find",
+        "summary": "Get an entry",
+        "description": "Handled by `SubmissionController@find`.\n\nChecked by `SubmissionPolicy`: `fluentform_entries_viewer`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_entries_viewer"
+        ]
+      }
+    },
+    "/submissions/{entry_id}/status": {
+      "post": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "Submission_updateStatus",
+        "summary": "Change an entry's status",
+        "description": "Handled by `SubmissionController@updateStatus`.\n\nChecked by `SubmissionPolicy`: `fluentform_manage_entries`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_manage_entries"
+        ]
+      }
+    },
+    "/submissions/{entry_id}/notes": {
+      "get": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "SubmissionNote_get",
+        "summary": "List an entry's notes",
+        "description": "Handled by `SubmissionNoteController@get`.\n\nChecked by `SubmissionPolicy`: `fluentform_entries_viewer`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_entries_viewer"
+        ]
+      },
+      "post": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "SubmissionNote_store",
+        "summary": "Add a note",
+        "description": "Handled by `SubmissionNoteController@store`.\n\nChecked by `SubmissionPolicy`: `fluentform_manage_entries`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_manage_entries"
+        ]
+      }
+    },
+    "/submissions/{entry_id}/notes/{note_id}": {
+      "put": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "SubmissionNote_update",
+        "summary": "Edit a note",
+        "description": "Handled by `SubmissionNoteController@update`.\n\nChecked by `SubmissionPolicy`: `fluentform_manage_entries`.\n\nHosts that block PUT can send POST with `X-HTTP-Method-Override: PUT`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_manage_entries"
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Entries"
+        ],
+        "operationId": "SubmissionNote_remove",
+        "summary": "Delete a note",
+        "description": "Handled by `SubmissionNoteController@remove`.\n\nChecked by `SubmissionPolicy`: `fluentform_manage_entries`.\n\nHosts that block DELETE can send POST with `X-HTTP-Method-Override: DELETE`.\n\nParameters, responses and examples: [Entries](https://developers.fluentforms.com/api/endpoints/submissions/).",
+        "parameters": [
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "note_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_manage_entries"
+        ]
+      }
+    },
+    "/form-submit": {
+      "post": {
+        "tags": [
+          "Form Submission"
+        ],
+        "operationId": "SubmissionHandler_submit",
+        "summary": "Submit a form",
+        "description": "Handled by `SubmissionHandlerController@submit`.\n\nChecked by `SubmissionPolicy`: `fluentform_entries_viewer`.\n\nParameters, responses and examples: [Form Submission](https://developers.fluentforms.com/api/endpoints/form-submit/).",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "SubmissionPolicy",
+        "x-permissions": [
+          "fluentform_entries_viewer"
+        ]
+      }
+    },
+    "/report/forms/{form_id}": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "operationId": "Report_form",
+        "summary": "Get a form's report",
+        "description": "Handled by `ReportController@form`.\n\nChecked by `ReportPolicy`: `fluentform_entries_viewer`.\n\nParameters, responses and examples: [Reports](https://developers.fluentforms.com/api/endpoints/report/).",
+        "parameters": [
+          {
+            "name": "form_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success. The body depends on the endpoint."
+          },
+          "401": {
+            "description": "Not logged in, or the REST nonce is missing or expired."
+          },
+          "403": {
+            "description": "The user lacks the permission this endpoint checks."
+          },
+          "422": {
+            "description": "Invalid input, or the form, entry or note was not found."
+          }
+        },
+        "x-policy": "ReportPolicy",
+        "x-permissions": [
+          "fluentform_entries_viewer"
+        ]
+      }
+    }
+  }
+}

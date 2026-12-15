@@ -29,10 +29,13 @@ The Fluent Forms 7 release version (7.0 or 7.0.0) is set once, as `RELEASE_7`, i
 
 ## Keeping the reference current
 
-The script reads the plugin source. Use the public [Fluent Forms repository](https://github.com/fluentform/fluentform) at the release tag the docs ship with:
+Both scripts read the plugin source. Use the public [Fluent Forms repository](https://github.com/fluentform/fluentform) at the release tag the docs ship with:
 
 ```bash
 git clone --depth 1 --branch v6.2.17 https://github.com/fluentform/fluentform.git ../fluentform-release
+
+# Regenerate the REST reference from the plugin's route file
+npm run openapi -- ../fluentform-release
 
 # Hooks that are undocumented, documented but never fired, or documented twice
 npm run hooks:coverage -- ../fluentform-release
@@ -44,4 +47,4 @@ npm run hooks:coverage -- ../fluentform-release /path/to/wp-content/plugins/flue
 npm run hooks:coverage -- ../fluentform-release --json report.json
 ```
 
-It checks its own count against an independent count of the source, and stops if they disagree.
+Each script checks its own count against an independent count of the source, and stops if they disagree.

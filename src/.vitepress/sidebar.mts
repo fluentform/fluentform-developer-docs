@@ -308,72 +308,39 @@ export const sidebar: DefaultTheme.Sidebar = {
           link: '/api/extending-rest-api/'
         },
         {
-          text: 'Endpoint Reference',
+          text: 'Authentication',
+          link: '/api/authentication/'
+        },
+        {
+          text: 'Interactive Reference',
+          link: '/api/reference/'
+        },
+        {
+          text: 'Endpoints',
           link: '/api/endpoints/'
         }
       ]
     },
     {
-      text: 'Endpoint Reference',
+      text: 'Endpoints',
       items: [
         {
           text: 'Forms',
           link: '/api/endpoints/forms'
         },
         {
-          text: 'Form Settings',
-          link: '/api/endpoints/settings'
-        },
-        {
-          text: 'Submissions',
+          text: 'Entries',
           link: '/api/endpoints/submissions'
         },
         {
-          text: 'Integrations',
-          link: '/api/endpoints/integrations'
-        },
-        {
-          text: 'Global Settings',
-          link: '/api/endpoints/global-settings'
-        },
-        {
-          text: 'Managers',
-          link: '/api/endpoints/managers'
-        },
-        {
-          text: 'Roles',
-          link: '/api/endpoints/roles'
-        },
-        {
-          text: 'Analytics',
-          link: '/api/endpoints/analytics'
+          text: 'Form Submission',
+          link: '/api/endpoints/form-submit'
         },
         {
           text: 'Reports',
           link: '/api/endpoints/report'
-        },
-        {
-          text: 'Logs',
-          link: '/api/endpoints/logs'
-        },
-        {
-          text: 'Form Submit',
-          link: '/api/endpoints/form-submit'
-        },
-        {
-          text: 'Global Search',
-          link: '/api/endpoints/global-search'
-        },
-        {
-          text: 'Suggested Plugins',
-          link: '/api/endpoints/suggested-plugins'
-        },
-        {
-          text: 'Notice',
-          link: '/api/endpoints/notice'
         }
-      ],
-      collapsed: true
+      ]
     },
     {
       text: 'Reference API Classes',
