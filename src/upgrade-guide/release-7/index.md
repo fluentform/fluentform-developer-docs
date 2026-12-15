@@ -14,21 +14,21 @@ Fluent Forms %RELEASE_7% replaces the admin with one Vue 3 app. If your add-on p
 - **Screens switch without a page reload.** Forms, Entries, Reports, Payments, Tools, Integrations, Support and Settings are screens of one app. PHP that runs while a page renders does not run when the user moves to another screen.
 - **Page hooks no longer reach the screen.** Hooks that printed HTML around a page no longer give you a place on the screen. They may still fire on the first page load, but their output sits outside the app and stays on screen when the user switches.
 - **Old admin URLs redirect.** Old URLs for Fluent Forms' own screens open the matching screen in the app.
-- **Add-on screens are Vue components.** An add-on loads one JavaScript module and registers its screens with `@fluentform/hooks`. See [Extending the Admin](/admin-ui/).
+- **Add-on screens are Vue components.** An add-on loads one JavaScript module and registers its screens with `@fluentform/hooks`. See [Extending the Admin](/guides/admin-ui/).
 - **PHP pages remain only as a fallback for add-on screens that haven't moved yet.** That fallback is deprecated.
 
 ## Old way → new way
 
 | Before | Now |
 | --- | --- |
-| A full admin page of your own | A route: [`hooks.routes`](/admin-ui/screens/) |
-| A tab in a form's top bar (`fluentform/form_admin_menu` and `fluentform/form_application_view_{route}`) | A route with `meta.formTopbar`, plus `route` on your `fluentform/form_admin_menu` item. See [A screen for one form](/admin-ui/screens/#a-screen-for-one-form) |
-| A form settings screen (`fluentform/form_settings_menu` and `fluentform/form_settings_container_{slug}`) | [`hooks.formScreens`](/admin-ui/settings-screens/). Use the row's key to take over your existing row |
-| A Global Settings screen (`fluentform/global_settings_components`, `fluentform/global_settings_menu` and `fluentform/global_settings_component_{component}`) | [`hooks.settingsScreens`](/admin-ui/settings-screens/) |
-| An Integrations page tab (`fluentform/addons_extra_menu` and `fluentform/addons_page_render_{key}`) | [`hooks.settingsScreens`](/admin-ui/settings-screens/), or a route of your own |
-| A panel on the entry page (`fluentform/submission_cards`, `fluentform/submissions_widgets`) | Both still work. For a Vue panel, use the [entry page slots](/admin-ui/entry-slots/) |
-| A notice bar | [`fluentform/admin_app_notices`](/admin-ui/#admin-notices) |
-| A link in the top menu bar | [`fluentform/admin_app_nav_items`](/admin-ui/screens/#link-your-screen-from-the-top-bar) |
+| A full admin page of your own | A route: [`hooks.routes`](/guides/admin-ui/screens/) |
+| A tab in a form's top bar (`fluentform/form_admin_menu` and `fluentform/form_application_view_{route}`) | A route with `meta.formTopbar`, plus `route` on your `fluentform/form_admin_menu` item. See [A screen for one form](/guides/admin-ui/screens/#a-screen-for-one-form) |
+| A form settings screen (`fluentform/form_settings_menu` and `fluentform/form_settings_container_{slug}`) | [`hooks.formScreens`](/guides/admin-ui/settings-screens/). Use the row's key to take over your existing row |
+| A Global Settings screen (`fluentform/global_settings_components`, `fluentform/global_settings_menu` and `fluentform/global_settings_component_{component}`) | [`hooks.settingsScreens`](/guides/admin-ui/settings-screens/) |
+| An Integrations page tab (`fluentform/addons_extra_menu` and `fluentform/addons_page_render_{key}`) | [`hooks.settingsScreens`](/guides/admin-ui/settings-screens/), or a route of your own |
+| A panel on the entry page (`fluentform/submission_cards`, `fluentform/submissions_widgets`) | Both still work. For a Vue panel, use the [entry page slots](/guides/admin-ui/entry-slots/) |
+| A notice bar | [`fluentform/admin_app_notices`](/guides/admin-ui/#admin-notices) |
+| A link in the top menu bar | [`fluentform/admin_app_nav_items`](/guides/admin-ui/screens/#link-your-screen-from-the-top-bar) |
 | HTML before or after a page | Not supported. Show it inside your own screen |
 
 ## Hooks not supported from %RELEASE_7%
@@ -82,7 +82,7 @@ The user leaves the app to reach these pages, and the layout around them may cha
 
 ## Checklist
 
-1. Load one module on `fluentform/admin_app_enqueue_scripts`. See [Load your module](/admin-ui/#_1-load-your-module).
+1. Load one module on `fluentform/admin_app_enqueue_scripts`. See [Load your module](/guides/admin-ui/#_1-load-your-module).
 2. Import Vue, Element Plus and `@wordpress/hooks` from `@fluentform/*`. Never bundle your own copy.
 3. Move each screen to a route, a settings screen or an entry slot, using the table above.
 4. Remove output from the page hooks listed above, or limit it to versions before 7.0.

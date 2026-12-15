@@ -16,7 +16,7 @@ A slot puts your own Vue component inside a core screen. The single entry page (
 
 Both render after the output of the PHP filters `fluentform/submission_cards` and `fluentform/submissions_widgets`, which still work.
 
-This page assumes your module is already loaded. See [Load your module](/admin-ui/#_1-load-your-module).
+This page assumes your module is already loaded. See [Load your module](/guides/admin-ui/#_1-load-your-module).
 
 ## Add an item
 

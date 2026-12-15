@@ -16,12 +16,12 @@ That changes how an add-on extends the admin:
 
 | You want to add | Use | Guide |
 | --- | --- | --- |
-| A screen of your own, such as a report or a list | `hooks.routes` | [Your Own Screen](/admin-ui/screens/) |
-| A screen in a form's settings, or in Global Settings | `hooks.formScreens`, `hooks.settingsScreens` | [Settings Screens](/admin-ui/settings-screens/) |
-| A panel on the single entry page | `hooks.entryMainSlot`, `hooks.entrySidebarSlot` | [Entry Page Slots](/admin-ui/entry-slots/) |
-| A panel on a form's Appearance screen | `hooks.appearancePanels` | [Appearance panels](/admin-ui/settings-screens/#appearance-panels) |
-| A link in the top bar | `fluentform/admin_app_nav_items` (PHP) | [Link your screen from the top bar](/admin-ui/screens/#link-your-screen-from-the-top-bar) |
-| A license screen for your add-on | `fluentform/admin_app_addon_license_screens` (PHP) | [A license screen for your add-on](/admin-ui/settings-screens/#a-license-screen-for-your-add-on) |
+| A screen of your own, such as a report or a list | `hooks.routes` | [Your Own Screen](/guides/admin-ui/screens/) |
+| A screen in a form's settings, or in Global Settings | `hooks.formScreens`, `hooks.settingsScreens` | [Settings Screens](/guides/admin-ui/settings-screens/) |
+| A panel on the single entry page | `hooks.entryMainSlot`, `hooks.entrySidebarSlot` | [Entry Page Slots](/guides/admin-ui/entry-slots/) |
+| A panel on a form's Appearance screen | `hooks.appearancePanels` | [Appearance panels](/guides/admin-ui/settings-screens/#appearance-panels) |
+| A link in the top bar | `fluentform/admin_app_nav_items` (PHP) | [Link your screen from the top bar](/guides/admin-ui/screens/#link-your-screen-from-the-top-bar) |
+| A license screen for your add-on | `fluentform/admin_app_addon_license_screens` (PHP) | [A license screen for your add-on](/guides/admin-ui/settings-screens/#a-license-screen-for-your-add-on) |
 | A notice at the top of the admin | `fluentform/admin_app_notices` (PHP) | [Admin notices](#admin-notices) |
 
 FluentCRM and FluentCart extend their admin the same way, so the pattern carries across the Fluent plugins.
@@ -80,7 +80,7 @@ add_filter('script_loader_tag', function ($tag, $handle) {
 - The action fires on every admin screen, before the admin's own script is enqueued. It takes no arguments. It does not fire on the form editor, on an add-on's PHP page, or outside Fluent Forms.
 - Load in the footer and as a module. The admin prints its import map in `admin_head`, and a module that runs before it cannot resolve `@fluentform/*`.
 - Your module runs before the admin boots, so a link straight to your screen works on the first load.
-- Add `wp-api-fetch` when your screens call your own REST routes. See [Loading your data](/admin-ui/screens/#loading-your-data).
+- Add `wp-api-fetch` when your screens call your own REST routes. See [Loading your data](/guides/admin-ui/screens/#loading-your-data).
 
 ::: warning Localized data and modules
 If you call `wp_localize_script()` on the handle, WordPress prints an inline `<script>` before yours. Leave that one as a classic script: a `var` declared inside a module is not global, so your data would disappear. The filter above changes only the tag with a `src`.

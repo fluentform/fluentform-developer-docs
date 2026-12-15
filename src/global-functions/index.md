@@ -6,7 +6,9 @@ Helper functions registered at plugin boot and available in any PHP context. Sou
 
 ## `fluentFormApi($module = 'forms')`
 
-**Source:** `boot/globals.php` (line 268)
+Returns the PHP API for `forms` or `submissions`. See [PHP API](/php-api/) for every method and its return shape.
+
+**Source:** `boot/globals.php` (line 293)
 
 ---
 

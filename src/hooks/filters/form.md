@@ -1,6 +1,6 @@
 # Form Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="51 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="53 Filters" />
 
 These filters let you modify form rendering, validation, fields, and form-level settings.
 
@@ -1147,6 +1147,36 @@ This filter is located in FluentForm\App\Helpers\Helper -> getNumericFormatters(
 
 </explain-block>
 
+<explain-block title="fluentform/popup_shortcode_defaults">
+
+<Badge type="tip" vertical="top" text="Pro" />
+
+You can use this filter to change the default attributes of the `[fluentform_modal]` shortcode, which shows a form in a popup behind a button.
+
+**Parameters**
+
+- `$defaults` (array) Default attributes: `form_id`, `btn_text` (`Contact Me`), `css_class` (`btn btn-success`), `bg_color` (`white`) and `form_class`
+- `$atts` (array) The attributes set on the shortcode
+
+**Usage**
+
+```php
+add_filter('fluentform/popup_shortcode_defaults', function ($defaults, $atts) {
+    $defaults['btn_text'] = 'Get in touch';
+    return $defaults;
+}, 10, 2);
+```
+
+Attributes set on the shortcode still win over these defaults. To change the button text per form, use `fluentform/modal_button_text`.
+
+**Reference**
+
+`apply_filters('fluentform/popup_shortcode_defaults', $shortcodeDefaults, $atts);`
+
+This filter is located in `fluentformpro/fluentformpro.php`
+
+</explain-block>
+
 <explain-block title="fluentform/predefined_dropdown_forms">
 
 You can add or modify Predefined Post Forms in Form Templates using this filter.
@@ -1458,6 +1488,36 @@ add_filter('fluentform/form_admin_menu', function($formAdminMenus, $form_id, $fo
 `apply_filters('fluentform/form_admin_menu', $formAdminMenus, $form_id, $form);`
 
 This filter is located in FluentForm\App\Modules\Registerer\Menu -> renderFormInnerPages()
+
+</explain-block>
+
+<explain-block title="fluentform/survey_shortcode_defaults">
+
+<Badge type="tip" vertical="top" text="Pro" />
+
+You can use this filter to change the default attributes of the `[fluentform_survey]` shortcode, which shows the results of a form's choice fields.
+
+**Parameters**
+
+- `$defaults` (array) Default attributes: `form_id`, `field_name` (empty, meaning every supported field), `label` (`yes`) and `counts` (`yes`)
+- `$atts` (array) The attributes set on the shortcode
+
+**Usage**
+
+```php
+add_filter('fluentform/survey_shortcode_defaults', function ($defaults, $atts) {
+    $defaults['counts'] = 'no';
+    return $defaults;
+}, 10, 2);
+```
+
+Attributes set on the shortcode still win over these defaults. `label` and `counts` are `yes`/`no` flags that show or hide each field's label and vote counts. To set them per form, use `fluentform/survey_labels`. To change the text, use `fluentform/survey_field_label` and `fluentform/survey_votes_text`.
+
+**Reference**
+
+`apply_filters('fluentform/survey_shortcode_defaults', $shortcodeDefaults, $atts);`
+
+This filter is located in `fluentformpro/fluentformpro.php`
 
 </explain-block>
 
