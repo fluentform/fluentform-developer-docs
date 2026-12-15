@@ -148,7 +148,7 @@ This filter is located in `src/Components/Post/AcfHelper.php` (line 196).
 
 <explain-block title="fluentform/post_feed_escape_submitted_shortcodes">
 
-<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 
