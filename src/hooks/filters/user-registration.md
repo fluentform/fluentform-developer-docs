@@ -6,7 +6,7 @@ These filters let you modify user registration fields, roles, and data mapping.
 
 <explain-block title="fluentform/user_feed_escape_submitted_shortcodes">
 
-<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 

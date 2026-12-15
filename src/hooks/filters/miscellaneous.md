@@ -935,7 +935,7 @@ This filter is located in fluentformpro/src/Integrations/UserRegistration/UserRe
 
 <explain-block title="fluentform/embed_post_smartcode_denied_meta">
 
-<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 
@@ -2063,7 +2063,7 @@ This filter is located in FluentForm\App\Services\FormBuilder -> getOtherData($k
 
 <explain-block title="fluentform/smartcode_blocked_cookie">
 
-<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 
@@ -2092,7 +2092,7 @@ This filter is located in `FluentForm\App\Services\FormBuilder\ShortCodeParser::
 
 <explain-block title="fluentform/smartcode_sensitive_user_meta_pattern">
 
-<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 
