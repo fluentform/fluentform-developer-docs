@@ -1,6 +1,6 @@
 # Payment Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="89 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="91 Filters" />
 
 These filters let you modify payment processing, order items, statuses, receipts, and gateway-specific settings.
 
@@ -31,6 +31,35 @@ add_filter('fluentform/card_brand_icons', function ($cardBrands) {
 `apply_filters('fluentform/card_brand_icons', $cardBrands);`
 
 This filter is located in `FluentForm\App\Modules\Registerer\Menu`, in the admin's localized data.
+
+</explain-block>
+
+<explain-block title="fluentform/payment_auto_login_ttl">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+How long, in seconds, a payer is signed in automatically when they return from the payment gateway. This applies when the form registers the user and the payment completes their account. After this time, they must sign in themselves.
+
+**Parameters**
+
+- `$ttl` (int) Seconds. Default `1800` (30 minutes)
+- `$submission` (object) The paid submission
+
+**Usage**
+
+```php
+add_filter('fluentform/payment_auto_login_ttl', function ($ttl, $submission) {
+    return 10 * MINUTE_IN_SECONDS;
+}, 10, 2);
+```
+
+**Reference**
+
+`apply_filters('fluentform/payment_auto_login_ttl', 30 * MINUTE_IN_SECONDS, $submission);`
+
+This filter is located in `FluentForm\App\Modules\Payments\PaymentMethods\BaseProcessor` and `FluentFormPro\Payments\PaymentMethods\BaseProcessor`.
 
 </explain-block>
 
@@ -817,6 +846,39 @@ add_filter('fluentform/payment_method_settings_validation_' . $method, function 
 `apply_filters('fluentform/payment_method_settings_validation_' . $method, [], $settings);`
 
 This filter is located in FluentFormPro\src\Payments\AjaxEndpoints -> savePaymentMethodSettings()
+
+</explain-block>
+
+<explain-block title="fluentform/payment_method_secret_fields">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The setting keys in which a payment method keeps secrets. Users without `manage_options` get `ENCRYPTED_KEY` in place of these values, and when they save, the stored secret is kept. Fields declared with `data_type` `password` on `fluentform/payment_methods_global_settings` are included already; use this filter for any other secret.
+
+**Parameters**
+
+- `$fields` (string[]) Setting keys
+- `$method` (string) The payment method slug
+
+**Usage**
+
+```php
+add_filter('fluentform/payment_method_secret_fields', function ($fields, $method) {
+    if ('acme_pay' === $method) {
+        $fields[] = 'webhook_secret';
+    }
+
+    return $fields;
+}, 10, 2);
+```
+
+**Reference**
+
+`apply_filters('fluentform/payment_method_secret_fields', $fields, $method);`
+
+This filter is located in `FluentForm\App\Modules\Payments\AjaxEndpoints`.
 
 </explain-block>
 

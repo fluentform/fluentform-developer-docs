@@ -1,8 +1,38 @@
 # User Registration Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="10 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="9 Filters" />
 
 These filters let you modify user registration fields, roles, and data mapping.
+
+<explain-block title="fluentform/user_feed_escape_submitted_shortcodes">
+
+<Badge type="tip" vertical="top" text="Pro" /> <Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Whether submitted values saved to a user's rich-text (WYSIWYG) profile fields, through ACF, JetEngine or Meta Box mappings, have their shortcode brackets escaped. These fields often show on public author pages, where shortcodes run.
+
+**Parameters**
+
+- `$escape` (bool) Default `true`
+- `$feed` (array) The user registration or update feed
+- `$form` (object) The form
+
+**Usage**
+
+```php
+add_filter('fluentform/user_feed_escape_submitted_shortcodes', function ($escape, $feed, $form) {
+    return $escape;
+}, 10, 3);
+```
+
+**Reference**
+
+`apply_filters('fluentform/user_feed_escape_submitted_shortcodes', true, $feed, $form);`
+
+This filter is located in `FluentFormPro\Integrations\UserRegistration\Bootstrap`.
+
+</explain-block>
 
 <explain-block title="fluentform/user_registration_bypass_login">
 
