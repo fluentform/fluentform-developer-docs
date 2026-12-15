@@ -4,7 +4,11 @@
 
 These hooks fire during form lifecycle events — creation, rendering, deletion, and display.
 
-<explain-block title="fluentform/after_all_forms_render">
+<explain-block title="fluentform/after_all_forms_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -23,11 +27,15 @@ add_action('fluentform/after_all_forms_render', function() {
 
 `do_action('fluentform/after_all_forms_render');`
 
-This hook is located in `fluentform/app/Views/admin/all_forms.php`.
+This hook is located in `app/Views/admin/modern_all_forms.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/after_documentation_wrapper">
+<explain-block title="fluentform/after_documentation_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -46,7 +54,7 @@ add_action('fluentform/after_documentation_wrapper', function() {
 
 `do_action('fluentform/after_documentation_wrapper');`
 
-This hook is located in `fluentform/app/Views/admin/docs/index.php`.
+This hook is located in `app/Views/admin/modern_support.php`.
 
 </explain-block>
 
@@ -72,7 +80,11 @@ This action is located in `app/Models/Form.php` (line 286).
 
 </explain-block>
 
-<explain-block title="fluentform/after_form_entry_app">
+<explain-block title="fluentform/after_form_entry_app" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -91,7 +103,7 @@ add_action('fluentform/after_form_entry_app', function ($form_id) {
 
 `do_action('fluentform/after_form_entry_app', $form_id);`
 
-This action is located in `app/Views/admin/form/entries.php` (line 14).
+This action is located in `app/Views/admin/modern_form_entries.php`.
 
 </explain-block>
 
@@ -117,7 +129,11 @@ This action is located in `app/Views/admin/form/form_wrapper.php` (line 95).
 
 </explain-block>
 
-<explain-block title="fluentform/after_form_navigation">
+<explain-block title="fluentform/after_form_navigation" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -145,7 +161,11 @@ This action is located in `fluentform/app/Views/admin/form/form_wrapper.php`
 
 </explain-block>
 
-<explain-block title="fluentform/after_form_navigation_{$route}">
+<explain-block title="fluentform/after_form_navigation_{$route}" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -198,7 +218,11 @@ This hook is located in `fluentform/app/Services/FormBuilder/FormBuilder.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/after_form_reports_render">
+<explain-block title="fluentform/after_form_reports_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -217,7 +241,7 @@ add_action('fluentform/after_form_reports_render', function ($value) {
 
 `do_action('fluentform/after_form_reports_render');`
 
-This action is located in `app/Views/admin/reports/index.php` (line 20).
+This action is located in `app/Views/admin/modern_reports.php`.
 
 </explain-block>
 
@@ -269,7 +293,11 @@ This hook is located in fluentform/app/Modules/Acl/Acl.php
 
 </explain-block>
 
-<explain-block title="fluentform/before_all_forms_render">
+<explain-block title="fluentform/before_all_forms_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -288,11 +316,15 @@ add_action('fluentform/before_all_forms_render', function() {
 
 `do_action('fluentform/before_all_forms_render');`
 
-This hook is located in `fluentform/app/Views/admin/all_forms.php`.
+This hook is located in `app/Views/admin/modern_all_forms.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/before_documentation_wrapper">
+<explain-block title="fluentform/before_documentation_wrapper" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -311,7 +343,7 @@ add_action('fluentform/before_documentation_wrapper', function() {
 
 `do_action('fluentform/before_documentation_wrapper');`
 
-This hook is located in `fluentform/app/Views/admin/docs/index.php`.
+This hook is located in `app/Views/admin/modern_support.php`.
 
 </explain-block>
 
@@ -337,7 +369,11 @@ This action is located in `app/Models/Form.php` (line 263).
 
 </explain-block>
 
-<explain-block title="fluentform/before_form_entry_app">
+<explain-block title="fluentform/before_form_entry_app" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -356,7 +392,7 @@ add_action('fluentform/before_form_entry_app', function ($form_id) {
 
 `do_action('fluentform/before_form_entry_app', $form_id);`
 
-This action is located in `app/Views/admin/form/entries.php` (line 5).
+This action is located in `app/Views/admin/modern_form_entries.php`.
 
 </explain-block>
 
@@ -385,7 +421,11 @@ This hook is located in `fluentform/app/Services/FormBuilder/FormBuilder.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/before_form_reports_render">
+<explain-block title="fluentform/before_form_reports_render" classic>
+
+::: warning Not supported from %RELEASE_7%
+From %RELEASE_7%, the admin switches screens without a page reload, so this hook doesn't run when the user moves between screens, and anything it prints sits outside the app. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Parameters**
@@ -404,7 +444,7 @@ add_action('fluentform/before_form_reports_render', function ($value) {
 
 `do_action('fluentform/before_form_reports_render');`
 
-This action is located in `app/Views/admin/reports/index.php` (line 11).
+This action is located in `app/Views/admin/modern_reports.php`.
 
 </explain-block>
 
@@ -524,7 +564,11 @@ This action is located in `app/Modules/Registerer/Menu.php` (line 1069).
 
 </explain-block>
 
-<explain-block title="fluentform/form_application_view_{$route}">
+<explain-block title="fluentform/form_application_view_{$route}" classic>
+
+::: warning Fallback only from %RELEASE_7%
+From %RELEASE_7%, this hook draws an add-on screen only on its PHP page, which the admin links to until the add-on registers a Vue screen. This fallback is deprecated. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**

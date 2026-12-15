@@ -4,7 +4,11 @@
 
 These hooks fire during addon page rendering and management.
 
-<explain-block title="fluentform/addons_page_render_{$current_menu_item}">
+<explain-block title="fluentform/addons_page_render_{$current_menu_item}" classic>
+
+::: warning Fallback only from %RELEASE_7%
+From %RELEASE_7%, this hook draws an add-on screen only on its PHP page, which the admin links to until the add-on registers a Vue screen. This fallback is deprecated. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**
@@ -29,7 +33,11 @@ This hook is located in `fluentform/app/Views/admin/addons/index.php`.
 
 </explain-block>
 
-<explain-block title="fluentform/addons_page_render_fluentform_pdf_settings">
+<explain-block title="fluentform/addons_page_render_fluentform_pdf_settings" classic>
+
+::: warning Fallback only from %RELEASE_7%
+From %RELEASE_7%, this hook draws an add-on screen only on its PHP page, which the admin links to until the add-on registers a Vue screen. This fallback is deprecated. See the [%RELEASE_7% upgrade guide](/upgrade-guide/%RELEASE_7%/).
+:::
 
 
 **Description**

@@ -1,6 +1,6 @@
 # Action Hooks
 
-<Badge type="tip" vertical="top" text="Fluent Forms Core" /> <Badge type="warning" vertical="top" text="135 Hooks" />
+<Badge type="tip" vertical="top" text="Fluent Forms Core" /> <Badge type="warning" vertical="top" text="177 Hooks" />
 
 Fluent Forms provides action hooks that let developers run custom code when certain events occur. They are organized by category below.
 

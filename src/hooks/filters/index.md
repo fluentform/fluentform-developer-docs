@@ -1,6 +1,6 @@
 # Filter Hooks
 
-<Badge type="tip" vertical="top" text="Fluent Forms Core" /> <Badge type="warning" vertical="top" text="331 Filters" />
+<Badge type="tip" vertical="top" text="Fluent Forms Core" /> <Badge type="warning" vertical="top" text="540 Filters" />
 
 Fluent Forms provides filter hooks that let you modify data and behavior. Filters receive a value, let you change it, and return the modified result. They are organized by category below.
 

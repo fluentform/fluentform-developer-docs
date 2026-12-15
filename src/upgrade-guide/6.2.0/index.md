@@ -141,7 +141,7 @@ processItems($forms->all());
 
 ## Renamed Namespaces
 
-The following namespaces have changed. Backward-compatible aliases exist so old imports still work, but will be **removed in 7.0**.
+The following namespaces have changed. Backward-compatible aliases keep old imports working, and they still work in %RELEASE_7%. Switch to the new names.
 
 ### Database Migrations
 
@@ -165,13 +165,14 @@ The following namespaces have changed. Backward-compatible aliases exist so old 
 
 ## Deprecated Classes
 
-The following classes have been replaced with minimal stubs. They still work but log deprecation warnings in `debug.log` when `WP_DEBUG` is enabled. Will be **removed in 7.0**.
+The following classes have been replaced with minimal stubs. They still work in %RELEASE_7%, and log a deprecation notice in `debug.log` when `WP_DEBUG` is enabled.
 
 | Class | Replacement |
 |-------|-------------|
 | `FluentForm\App\Modules\Entries\Entries` | `FluentForm\App\Models\Submission` model or `wpFluent()` queries |
 | `FluentForm\App\Modules\Entries\EntryQuery` | `FluentForm\App\Models\Submission` model or `wpFluent()` queries |
-| `FluentForm\App\Modules\Entries\Report` | `FluentForm\App\Services\Report\ReportHelper` |
+
+`FluentForm\App\Modules\Entries\Report` has no stub: it was removed in 6.1.18. Use `FluentForm\App\Services\Report\ReportHelper`.
 
 **Example migration:**
 
@@ -195,12 +196,12 @@ $submissions = $query->get();
 
 ## Hook Names (Since 5.0)
 
-::: warning Removed in 7.0
-All hooks were renamed from underscore/hyphen format to slash format in **Fluent Forms 5.0**. Old names still fire via `do_action_deprecated()` but will be **removed in 7.0**.
+::: warning Deprecated
+All hooks were renamed from underscore/hyphen format to slash format in **Fluent Forms 5.0**. Old names still fire via `do_action_deprecated()` and `apply_filters_deprecated()`, including in %RELEASE_7%, and log a deprecation notice when `WP_DEBUG` is enabled.
 :::
 
 ```php
-// Before (deprecated — will be removed in 7.0)
+// Before (deprecated)
 add_action('fluentform_loaded', function ($app) { });
 add_filter('fluentform_editor_shortcodes', function ($shortcodes) { });
 
@@ -215,11 +216,11 @@ Enable `WP_DEBUG` to see which hooks in your code need updating.
 
 ## Summary
 
-| Change | Severity | Backward Compat | Remove in |
+| Change | Severity | Backward Compat | Still works in %RELEASE_7% |
 |--------|----------|-----------------|-----------|
 | `get()` returns Collection | Fatal for `array_*` functions | No — add `->all()` | N/A |
-| Database migration namespaces | Alias exists | Yes | 7.0 |
-| Request class namespaces | Alias exists | Yes | 7.0 |
-| ArrayHelper namespace | Alias exists | Yes | 7.0 |
-| Entries/EntryQuery classes | Stub exists | Yes | 7.0 |
-| Hook names (`_` → `/`) | `do_action_deprecated` | Yes | 7.0 |
+| Database migration namespaces | Alias exists | Yes | Yes |
+| Request class namespaces | Alias exists | Yes | Yes |
+| ArrayHelper namespace | Alias exists | Yes | Yes |
+| Entries/EntryQuery classes | Stub exists | Yes | Yes |
+| Hook names (`_` → `/`) | `do_action_deprecated` | Yes | Yes |

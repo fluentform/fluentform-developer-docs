@@ -5,7 +5,7 @@ import { defineConfig } from 'vitepress'
 import type { DefaultTheme } from 'vitepress'
 import { sidebar } from './sidebar.mts'
 import { cleanMarkdown, exportedPages, llmsIndex } from './markdown-export.mts'
-import { withVersions } from './versions.mts'
+import { RELEASE_7, withVersions } from './versions.mts'
 
 const srcDir = fileURLToPath(new URL('..', import.meta.url))
 
@@ -44,6 +44,8 @@ const rewrites: Record<string, string> = Object.fromEntries(
     })
     .filter(([file, target]) => !sources.includes(target) || file === target)
 )
+
+rewrites['upgrade-guide/release-7/index.md'] = `upgrade-guide/${RELEASE_7}/index.md`
 
 /** A folder holding both README.md and index.md served index.md on the old site; keep that. */
 const shadowed = sources.filter(
@@ -197,7 +199,12 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/assets/img/fluentform-icon1.png',
+    logo: {
+      light: '/brand-images/fluentforms_primary_logo.png',
+      dark: '/brand-images/fluentforms_secondary_logo.png',
+      alt: 'Fluent Forms',
+    },
+    siteTitle: 'Dev Docs',
 
     nav: [
       { text: 'Get Started', link: '/getting-started/' },
@@ -219,10 +226,13 @@ export default defineConfig({
           { text: 'CLI', link: '/cli/' },
         ],
       },
+      { text: 'Admin UI', link: '/admin-ui/', activeMatch: '^/admin-ui/' },
       {
         text: 'API',
         items: [
           { text: 'Extending REST API', link: '/api/extending-rest-api/' },
+          { text: 'REST Authentication', link: '/api/authentication/' },
+          { text: 'REST Reference', link: '/api/reference/' },
           { text: 'REST Endpoints', link: '/api/endpoints/' },
           { text: 'BaseFieldManager Class', link: '/api/classes/base-field-manager/' },
           { text: 'IntegrationManagerController', link: '/api/classes/integration-manager-controller/' },
@@ -234,6 +244,7 @@ export default defineConfig({
       {
         text: 'Upgrade Guide',
         items: [
+          { text: `v${RELEASE_7}`, link: `/upgrade-guide/${RELEASE_7}/` },
           { text: 'v6.2.0', link: '/upgrade-guide/6.2.0/' },
         ],
       },

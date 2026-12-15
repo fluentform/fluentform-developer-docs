@@ -1,6 +1,6 @@
 # Miscellaneous Filters
 
-<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="57 Filters" />
+<Badge type="tip" vertical="top" text="Filter Hooks" /> <Badge type="warning" vertical="top" text="83 Filters" />
 
 These filters cover file uploads, analytics, permissions, shortcodes, and other general-purpose hooks.
 
@@ -930,6 +930,40 @@ add_filter('fluentform/email_exists_validation_message', function($validationMsg
 `apply_filters('fluentform/email_exists_validation_message', $validationMsg, $form, $feed, $email);`
 
 This filter is located in fluentformpro/src/Integrations/UserRegistration/UserRegistrationApi.php
+
+</explain-block>
+
+<explain-block title="fluentform/embed_post_smartcode_denied_meta">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Whether an `{embed_post.meta.*}` SmartCode may not read a post meta key. Protected keys (those starting with `_`) are denied by default, except WooCommerce's public `_price`, `_regular_price`, `_sale_price` and `_sku` on a product. An empty key is always denied.
+
+**Parameters**
+
+- `$denied` (bool) Whether the key is denied
+- `$metaKey` (string) The meta key
+- `$post` (WP_Post) The post the form is embedded in
+
+**Usage**
+
+```php
+add_filter('fluentform/embed_post_smartcode_denied_meta', function ($denied, $metaKey, $post) {
+    if ('_event_date' === $metaKey && 'event' === $post->post_type) {
+        return false;
+    }
+
+    return $denied;
+}, 10, 3);
+```
+
+**Reference**
+
+`apply_filters('fluentform/embed_post_smartcode_denied_meta', $denied, $metaKey, $post);`
+
+This filter is located in `FluentForm\App\Services\FormBuilder\ShortCodeParser::isDeniedEmbedPostMetaKey()`.
 
 </explain-block>
 
@@ -2024,6 +2058,64 @@ add_filter('fluentform/smartcode_group_' . $group, function ($property, $instanc
 `apply_filters('fluentform/smartcode_group_' . $group, $property, static::getInstance());`
 
 This filter is located in FluentForm\App\Services\FormBuilder -> getOtherData($key)
+
+</explain-block>
+
+<explain-block title="fluentform/smartcode_blocked_cookie">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+Whether a `{cookie.*}` SmartCode may not read a cookie. WordPress login and session cookies are blocked, so a notification can't send a visitor's or an admin's session out by email. Other cookies, such as campaign cookies, stay readable.
+
+**Parameters**
+
+- `$blocked` (bool) Whether the cookie is blocked
+- `$name` (string) The cookie name
+
+**Usage**
+
+```php
+add_filter('fluentform/smartcode_blocked_cookie', function ($blocked, $name) {
+    return $blocked || 0 === strpos($name, 'my_session_');
+}, 10, 2);
+```
+
+**Reference**
+
+`apply_filters('fluentform/smartcode_blocked_cookie', $blocked, $name);`
+
+This filter is located in `FluentForm\App\Services\FormBuilder\ShortCodeParser::isBlockedCookie()`.
+
+</explain-block>
+
+<explain-block title="fluentform/smartcode_sensitive_user_meta_pattern">
+
+<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+
+**Description**
+
+The regular expression that marks a user field or meta key as a credential, so `{user.*}` and `{embed_post.author.*}` SmartCodes won't print it. By default it matches keys starting with `_` and keys with a segment such as `password`, `token`, `secret`, `key`, `api` or `session`.
+
+**Parameters**
+
+- `$pattern` (string) A PCRE pattern, matched against the lowercased key
+
+**Usage**
+
+```php
+add_filter('fluentform/smartcode_sensitive_user_meta_pattern', function ($pattern) {
+    // Also hide keys that contain "ssn".
+    return substr($pattern, 0, -1) . '|(^|[_-])ssn([_-]|$)/';
+});
+```
+
+**Reference**
+
+`apply_filters('fluentform/smartcode_sensitive_user_meta_pattern', $pattern);`
+
+This filter is located in `FluentForm\App\Services\FormBuilder\ShortCodeParser::isSensitiveUserMetaKey()`.
 
 </explain-block>
 

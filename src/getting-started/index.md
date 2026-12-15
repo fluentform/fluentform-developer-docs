@@ -73,7 +73,7 @@ The plugin enforces PHP 7.4 syntax only — no PHP 8.0+ features (`match`, nulls
 
 Auth: `X-WP-Nonce` header (admin REST nonce). PUT/PATCH/DELETE sent as POST with `X-HTTP-Method-Override` header.
 
-See the [Endpoint Reference](/api/endpoints/) for every route.
+See the [REST endpoints](/api/endpoints/) for the supported routes, and [Authentication](/api/authentication/) for how to sign requests.
 
 ## Custom Capabilities
 
@@ -90,5 +90,5 @@ Check with `FluentForm\App\Modules\Acl::hasPermission($cap)` or `Acl::verifyRequ
 ## Hook prefix convention
 
 ::: warning
-All hooks fire with the `fluentform/` slash prefix (e.g. `do_action('fluentform/submission_inserted', ...)`). Older `fluentform_` underscore-prefixed hooks still fire via `do_action_deprecated()` for back-compat but will be removed in 7.0. See the [6.2.0 upgrade guide](/upgrade-guide/6.2.0/) for migration details.
+All hooks fire with the `fluentform/` slash prefix (e.g. `do_action('fluentform/submission_inserted', ...)`). Older `fluentform_` underscore-prefixed hooks still fire via `do_action_deprecated()` for back-compat, and log a deprecation notice when `WP_DEBUG` is enabled. See the [6.2.0 upgrade guide](/upgrade-guide/6.2.0/) for migration details.
 :::
