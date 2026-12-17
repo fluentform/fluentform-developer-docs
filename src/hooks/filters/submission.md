@@ -911,7 +911,7 @@ This filter is located in FluentFormPro\src\classes\StepFormEntries -> getstepFo
 
 <explain-block title="fluentform/skip_submission_success_event">
 
-<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 

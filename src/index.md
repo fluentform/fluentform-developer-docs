@@ -19,7 +19,7 @@ hero:
       link: /hooks/actions/
     - theme: alt
       text: Extend the Admin
-      link: /admin-ui/
+      link: /guides/admin-ui/
 
 features:
   - title: Architecture
@@ -32,7 +32,7 @@ features:
     linkText: Filter hooks
   - title: Admin UI (Vue 3)
     details: Add your own screens, settings screens and entry panels to the admin with Vue 3 components.
-    link: /admin-ui/
+    link: /guides/admin-ui/
     linkText: Extending the admin
   - title: PHP and REST APIs
     details: Build custom fields, integrations, payment methods and PDF templates, and work with the REST API.
@@ -68,10 +68,10 @@ features:
 
 ### Admin UI
 
-- [Extending the Admin](/admin-ui/)
-- [Your Own Screen](/admin-ui/screens/)
-- [Settings Screens](/admin-ui/settings-screens/)
-- [Entry Page Slots](/admin-ui/entry-slots/)
+- [Extending the Admin](/guides/admin-ui/)
+- [Your Own Screen](/guides/admin-ui/screens/)
+- [Settings Screens](/guides/admin-ui/settings-screens/)
+- [Entry Page Slots](/guides/admin-ui/entry-slots/)
 - [Upgrade Guide: Fluent Forms %RELEASE_7%](/upgrade-guide/%RELEASE_7%/)
 
 </div>

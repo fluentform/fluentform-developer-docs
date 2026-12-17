@@ -9,7 +9,7 @@ description: Add a full screen of your own to the Fluent Forms admin with hooks.
 
 A route adds a full screen of your own to the admin, such as a report, a list or a dashboard. It opens inside the app, with no page reload.
 
-This page assumes your module is already loaded. See [Load your module](/admin-ui/#_1-load-your-module).
+This page assumes your module is already loaded. See [Load your module](/guides/admin-ui/#_1-load-your-module).
 
 ## Register the route
 

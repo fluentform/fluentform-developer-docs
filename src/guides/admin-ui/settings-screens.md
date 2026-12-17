@@ -16,7 +16,7 @@ An add-on adds a screen to a form's settings, or to Global Settings, with one re
 
 To add a panel to a form's Appearance screen, see [Appearance panels](#appearance-panels). For an add-on license screen, see [A license screen for your add-on](#a-license-screen-for-your-add-on).
 
-This page assumes your module is already loaded. See [Load your module](/admin-ui/#_1-load-your-module).
+This page assumes your module is already loaded. See [Load your module](/guides/admin-ui/#_1-load-your-module).
 
 ## Register a screen
 

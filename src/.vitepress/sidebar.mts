@@ -108,6 +108,68 @@ export const sidebar: DefaultTheme.Sidebar = {
       collapsed: true
     }
   ],
+  '/guides/': [
+    {
+      text: 'Guides',
+      items: [
+        { text: 'Overview', link: '/guides/' }
+      ]
+    },
+    {
+      text: 'Extend Fluent Forms',
+      items: [
+        { text: 'Create a Custom Field', link: '/guides/custom-field/' },
+        { text: 'Custom SmartCode', link: '/guides/custom-smartcode/' },
+        { text: 'Integration Feed Fields', link: '/guides/integration-feed-fields/' }
+      ]
+    },
+    {
+      text: 'Extend the Admin (Vue 3)',
+      items: [
+        { text: 'Overview', link: '/guides/admin-ui/' },
+        { text: 'Your Own Screen', link: '/guides/admin-ui/screens/' },
+        { text: 'Settings Screens', link: '/guides/admin-ui/settings-screens/' },
+        { text: 'Entry Page Slots', link: '/guides/admin-ui/entry-slots/' }
+      ]
+    },
+    {
+      text: 'Validation',
+      items: [
+        { text: 'Limit Email Domains', link: '/guides/limit-email-domains/' },
+        { text: 'Verify Emails with Emailable', link: '/guides/emailable-verification/' },
+        { text: 'Email Confirmation Field', link: '/guides/email-confirmation/' },
+        { text: 'Strong Password', link: '/guides/strong-password/' }
+      ]
+    },
+    {
+      text: 'Forms',
+      items: [
+        { text: 'Login Form', link: '/guides/login-form/' },
+        { text: 'Dropdown from Google Sheet', link: '/guides/google-sheet-dropdown/' },
+        { text: 'Pretty Conversational URLs', link: '/guides/conversational-url-slug/' },
+        { text: 'Code Snippets', link: '/guides/code-snippets/' }
+      ]
+    },
+    {
+      text: 'Reference',
+      items: [
+        { text: 'The $form Object', link: '/guides/form-object/' },
+        { text: 'Submission Data', link: '/guides/submission-data/' },
+        { text: 'PHP API', link: '/php-api/' }
+      ]
+    }
+  ],
+  '/php-api/': [
+    {
+      text: 'PHP API',
+      items: [
+        { text: 'fluentFormApi()', link: '/php-api/' },
+        { text: 'Global Functions', link: '/global-functions/' },
+        { text: 'The $form Object', link: '/guides/form-object/' },
+        { text: 'Submission Data', link: '/guides/submission-data/' }
+      ]
+    }
+  ],
   '/global-functions/': [
     {
       text: 'Global Functions',
@@ -378,29 +440,5 @@ export const sidebar: DefaultTheme.Sidebar = {
         }
       ]
     }
-  ],
-  '/admin-ui/': [
-    {
-      text: 'Admin UI (Vue 3)',
-      items: [
-        {
-          text: 'Overview',
-          link: '/admin-ui/'
-        },
-        {
-          text: 'Your Own Screen',
-          link: '/admin-ui/screens'
-        },
-        {
-          text: 'Settings Screens',
-          link: '/admin-ui/settings-screens'
-        },
-        {
-          text: 'Entry Page Slots',
-          link: '/admin-ui/entry-slots'
-        }
-      ]
-    }
   ]
 }
-

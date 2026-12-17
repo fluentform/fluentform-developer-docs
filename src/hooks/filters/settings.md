@@ -63,7 +63,7 @@ This filter is located in FluentForm\App\Modules\Widgets\AddOnModule -> render()
 
 **Description**
 
-Declare a License screen for your add-on in Global Settings. The admin draws the screen, and your add-on supplies three REST routes. See [A license screen for your add-on](/admin-ui/settings-screens/#a-license-screen-for-your-add-on).
+Declare a License screen for your add-on in Global Settings. The admin draws the screen, and your add-on supplies three REST routes. See [A license screen for your add-on](/guides/admin-ui/settings-screens/#a-license-screen-for-your-add-on).
 
 **Parameters**
 
@@ -96,7 +96,7 @@ This filter is located in `FluentForm\App\Services\ModernAdmin\SettingsPage::add
 
 **Description**
 
-Which core form settings screens are available on a form. Set a key to `false` to remove the screen, and its URL, from that form. See [Hiding a core screen on a form](/admin-ui/settings-screens/#hiding-a-core-screen-on-a-form).
+Which core form settings screens are available on a form. Set a key to `false` to remove the screen, and its URL, from that form. See [Hiding a core screen on a form](/guides/admin-ui/settings-screens/#hiding-a-core-screen-on-a-form).
 
 **Parameters**
 
@@ -127,7 +127,7 @@ This filter is located in `FluentForm\App\Services\ModernAdmin\FormSettingsPage:
 
 **Description**
 
-The import map the admin prints for add-on modules. Add a specifier for a module of your own; leave the `@fluentform/*` entries as they are. See [Import the shared modules](/admin-ui/#_2-import-the-shared-modules).
+The import map the admin prints for add-on modules. Add a specifier for a module of your own; leave the `@fluentform/*` entries as they are. See [Import the shared modules](/guides/admin-ui/#_2-import-the-shared-modules).
 
 **Parameters**
 
@@ -157,7 +157,7 @@ This filter is located in `FluentForm\App\Services\ModernAdmin\Extensions::print
 
 **Description**
 
-The links in the admin's top bar. Add one for a screen of your own. See [Link your screen from the top bar](/admin-ui/screens/#link-your-screen-from-the-top-bar).
+The links in the admin's top bar. Add one for a screen of your own. See [Link your screen from the top bar](/guides/admin-ui/screens/#link-your-screen-from-the-top-bar).
 
 **Parameters**
 
@@ -187,7 +187,7 @@ This filter is located in `FluentForm\App\Services\ModernAdmin\Nav`.
 
 **Description**
 
-Notices the admin draws above its screens. Add one for your add-on; core notices can't be replaced. See [Admin notices](/admin-ui/#admin-notices).
+Notices the admin draws above its screens. Add one for your add-on; core notices can't be replaced. See [Admin notices](/guides/admin-ui/#admin-notices).
 
 **Parameters**
 

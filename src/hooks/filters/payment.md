@@ -36,7 +36,7 @@ This filter is located in `FluentForm\App\Modules\Registerer\Menu`, in the admin
 
 <explain-block title="fluentform/payment_auto_login_ttl">
 
-<Badge type="warning" vertical="top" text="Added in %RELEASE_7%" />
+<Badge type="warning" vertical="top" text="Added in 6.2.18" />
 
 **Description**
 
