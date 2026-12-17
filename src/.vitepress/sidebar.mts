@@ -428,6 +428,15 @@ export const sidebar: DefaultTheme.Sidebar = {
           link: '/api/classes/pdf-template-manager/'
         }
       ]
+    },
+    {
+      text: 'Extend Fields',
+      items: [
+        {
+          text: 'Custom Editor Component',
+          link: '/api/extending-fields/custom-editor-component/'
+        }
+      ]
     }
   ],
   '/submission-lifecycle/': [
