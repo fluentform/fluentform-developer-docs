@@ -597,7 +597,7 @@ add_filter('fluentform/insert_response_data', function($formData, $formId, $inpu
    // Do your stuff here
 
    return $formData;
-}, 10, 1);
+}, 10, 3);
 
 ```
 The following would apply to a specific form with id 5:
@@ -610,7 +610,7 @@ add_filter('fluentform/insert_response_data', function($formData, $formId, $inpu
    }
 
    return $formData;
-}, 10, 1);
+}, 10, 3);
 
 ```
 **Reference**

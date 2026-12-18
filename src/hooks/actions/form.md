@@ -631,7 +631,7 @@ This action runs before rendering the input elements of the form. If you need to
 
 **Usage:**
 ```php
-add_action('fluentform/form_element_start', function($formId, $data) {
+add_action('fluentform/form_element_start', function($form) {
    // Do your stuff when form element start
 }, 10, 1);
 ```
