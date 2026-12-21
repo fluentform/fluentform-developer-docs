@@ -221,6 +221,7 @@ export default defineConfig({
         items: [
           { text: 'Action Hooks', link: '/hooks/actions/' },
           { text: 'Filter Hooks', link: '/hooks/filters/' },
+          { text: 'JavaScript Events', link: '/hooks/javascript-events/' },
           { text: 'Global Functions', link: '/global-functions/' },
           { text: 'PHP API', link: '/php-api/' },
           { text: 'Helper Classes', link: '/helpers/' },
