@@ -328,6 +328,16 @@ export const sidebar: DefaultTheme.Sidebar = {
         }
       ]
     }
+,
+    {
+      text: 'Browser Events',
+      items: [
+        {
+          text: 'JavaScript Events',
+          link: '/hooks/javascript-events'
+        }
+      ]
+    }
   ],
   '/helpers/': [
     {
